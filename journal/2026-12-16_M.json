@@ -8,8 +8,8 @@
   "essai : mis en privé volontairement"
  ],
  "voix_musique": {
-  "mediane_db": 29.3,
-  "p10_db": 14.3,
+  "mediane_db": 29.5,
+  "p10_db": 13.7,
   "musique_extra_db": -15.0
  },
  "chant": {
@@ -19,5 +19,5 @@
   "graine": "graine_42",
   "coupes_s": 0.0
  },
- "zapier": "{\"attempt\":\"01a27ff4-9f50-ca0b-658c-df67a9402945\",\"id\":\"01a27ff4-9f50-ca0b-658c-df67a9402945\",\"request_id\":\"01a27ff4-9f50-ca0b-658c-df67a9402945\",\"status\":\"success\"}\n"
+ "zapier": "{\"attempt\":\"01a28038-9957-65ef-ef20-563b143ae228\",\"id\":\"01a28038-9957-65ef-ef20-563b143ae228\",\"request_id\":\"01a28038-9957-65ef-ef20-563b143ae228\",\"status\":\"success\"}\n"
 }
