@@ -1,0 +1,102 @@
+name: Episodes Gribouland
+on:
+  schedule:
+    - cron: "10 0 * * *"        # chaque nuit vers 1 h 10 (heure de Paris)
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Date AAAA-MM-JJ (vide = aujourd'hui)"
+        required: false
+      tranches:
+        description: "Tranches (P,M,G)"
+        required: false
+        default: "P,M,G"
+  push:
+    branches:
+      - lancer
+permissions:
+  contents: write
+  models: read
+concurrency:
+  group: episodes-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      date: ${{ steps.p.outputs.date }}
+      tranches: ${{ steps.p.outputs.tranches }}
+      prive: ${{ steps.p.outputs.prive }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          D="${{ github.event.inputs.date }}"; TRS="${{ github.event.inputs.tranches }}"; P=0
+          if [ -f lancer.json ] && [ "${{ github.event_name }}" = "push" ]; then
+            D=$(jq -r .date lancer.json); TRS=$(jq -r .tranches lancer.json)
+            [ "$(jq -r '.prive // false' lancer.json)" = "true" ] && P=1
+          fi
+          if [ -z "$D" ] || [ "$D" = "null" ]; then D=$(TZ=Europe/Paris date +%F); fi
+          if [ -z "$TRS" ] || [ "$TRS" = "null" ]; then TRS="P,M,G"; fi
+          echo "date=$D" >> $GITHUB_OUTPUT
+          echo "prive=$P" >> $GITHUB_OUTPUT
+          echo "tranches=$(echo -n "$TRS" | jq -Rc 'split(",")')" >> $GITHUB_OUTPUT
+  episode:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        tranche: ${{ fromJson(needs.plan.outputs.tranches) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+      HF_HUB_DISABLE_XET: "1"
+      GRIBI_PRIVE: ${{ needs.plan.outputs.prive }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Ouvrir le coffre
+        env:
+          GRIBI_KEY: ${{ secrets.GRIBI_KEY }}
+        run: |
+          gpg --batch --quiet --passphrase "$GRIBI_KEY" -d prive.tar.gz.gpg | tar xz
+          test -f prive/moteur/episode.sh
+      - name: Outils
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fluidsynth fluid-soundfont-gm fonts-montserrat libcairo2-dev pkg-config jq >/dev/null
+          pip install -q bpy==5.3.1 edge-tts mido scipy numpy pillow pycairo opencv-python-headless "audio-separator[cpu]" audioread
+      - name: Cache voix chantée
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/acevenv
+            ~/ACE-Step-1.5
+            ~/.cache/uvr
+          key: ace-v1
+      - name: Voix chantée (installation si besoin)
+        run: |
+          if [ ! -x ~/acevenv/bin/python ]; then
+            sed -e '/SSL_CERT_FILE/d' prive/kit/ace_chant.sh > /tmp/ace.sh && bash /tmp/ace.sh
+          fi
+      - name: Episode
+        run: |
+          set -o pipefail
+          bash prive/moteur/episode.sh ${{ matrix.tranche }} ${{ needs.plan.outputs.date }} 2>&1 | tee episode.log
+      - name: Journal
+        if: always()
+        run: |
+          mkdir -p /tmp/j && J=/tmp/j/${{ needs.plan.outputs.date }}_${{ matrix.tranche }}.json
+          if [ -f ~/ep_${{ matrix.tranche }}/rapport.json ]; then cp ~/ep_${{ matrix.tranche }}/rapport.json $J; else
+            jq -n --arg t "$(tail -40 episode.log 2>/dev/null | cut -c1-300)" '{echec: true, fin_du_journal: $t}' > $J; fi
+          git config user.name gribouland-robot; git config user.email robot@gribouland.invalid
+          for i in 1 2 3 4 5; do
+            if git fetch -q origin journal 2>/dev/null; then git checkout -q -B journal origin/journal; else git checkout -q --orphan journal; git rm -rqf . >/dev/null 2>&1 || true; fi
+            mkdir -p journal; cp $J journal/
+            git add journal && git commit -qm "journal ${{ needs.plan.outputs.date }} ${{ matrix.tranche }}" && git push -q origin journal && break
+            sleep $((RANDOM % 20 + 5))
+          done
