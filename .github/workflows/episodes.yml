@@ -1,7 +1,7 @@
 name: Episodes Gribouland
 on:
-  schedule:
-    - cron: "10 0 * * *"        # chaque nuit vers 1 h 10 (heure de Paris)
+  # schedule:   (activé après l'essai réussi)
+  #   - cron: "10 0 * * *"        # chaque nuit vers 1 h 10 (heure de Paris)
   workflow_dispatch:
     inputs:
       date:
