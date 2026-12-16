@@ -62,7 +62,7 @@ jobs:
           python-version: "3.13"
       - name: Ouvrir le coffre
         env:
-          GRIBI_KEY: ${{ secrets.GRIBI_KEY }}
+          GRIBI_KEY: ${{ secrets.GRIBI_KEY || vars.GRIBI_KEY || secrets.gribi_key }}
         run: |
           if [ -z "$GRIBI_KEY" ]; then echo "::error title=Coffre::La cle secrete GRIBI_KEY est absente des reglages du projet"; exit 1; fi
           gpg --batch --quiet --passphrase "$GRIBI_KEY" -d prive.tar.gz.gpg | tar xz || { echo "::error title=Coffre::Cle GRIBI_KEY incorrecte"; exit 1; }
