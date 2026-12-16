@@ -76,6 +76,7 @@ jobs:
           pip install -q bpy==5.3.1 edge-tts mido scipy numpy pillow pycairo opencv-python-headless "audio-separator[cpu]" audioread huggingface_hub faster-whisper
           pip install -q --prefer-binary llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
       - name: Voix chantée (installation si besoin)
+        if: ${{ vars.GRIBI_CHANT == '1' }}
         run: |
           if [ ! -x ~/acevenv/bin/python ]; then
             sed -e '/SSL_CERT_FILE/d' prive/kit/ace_chant.sh > /tmp/ace.sh && bash /tmp/ace.sh
