@@ -64,7 +64,8 @@ jobs:
         env:
           GRIBI_KEY: ${{ secrets.GRIBI_KEY }}
         run: |
-          gpg --batch --quiet --passphrase "$GRIBI_KEY" -d prive.tar.gz.gpg | tar xz
+          if [ -z "$GRIBI_KEY" ]; then echo "::error title=Coffre::La cle secrete GRIBI_KEY est absente des reglages du projet"; exit 1; fi
+          gpg --batch --quiet --passphrase "$GRIBI_KEY" -d prive.tar.gz.gpg | tar xz || { echo "::error title=Coffre::Cle GRIBI_KEY incorrecte"; exit 1; }
           test -f prive/moteur/episode.sh
       - name: Outils
         run: |
@@ -90,6 +91,7 @@ jobs:
       - name: Journal
         if: always()
         run: |
+          [ -f episode.log ] && echo "::notice title=Fin du journal::$(tail -c 3000 episode.log | tr '\n' '|' | tr -d ':')" || true
           mkdir -p /tmp/j && J=/tmp/j/${{ needs.plan.outputs.date }}_${{ matrix.tranche }}.json
           if [ -f ~/ep_${{ matrix.tranche }}/rapport.json ]; then cp ~/ep_${{ matrix.tranche }}/rapport.json $J; else
             jq -n --arg t "$(tail -40 episode.log 2>/dev/null | cut -c1-300)" '{echec: true, fin_du_journal: $t}' > $J; fi
