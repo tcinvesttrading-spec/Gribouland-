@@ -3,14 +3,13 @@
  "tranche": "P",
  "date": "2026-12-16",
  "titre": "Les jouets du Père Noël",
- "privacy": "private",
- "raisons": [
-  "essai : mis en privé volontairement"
- ],
+ "privacy": "public",
+ "raisons": [],
  "voix_musique": {
-  "mediane_db": 28.4,
-  "p10_db": 13.4,
-  "musique_extra_db": -12.0
+  "mediane_db": 26.4,
+  "p10_db": 11.2,
+  "musique_extra_db": -15.0
  },
- "zapier": "{\"attempt\":\"01a27d78-c0f4-2382-6a1a-e101abfe5733\",\"id\":\"01a27d78-c0f4-2382-6a1a-e101abfe5733\",\"request_id\":\"01a27d78-c0f4-2382-6a1a-e101abfe5733\",\"status\":\"success\"}\n"
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a28131-566b-e62f-db58-265bd3c228b3\",\"id\":\"01a28131-566b-e62f-db58-265bd3c228b3\",\"request_id\":\"01a28131-566b-e62f-db58-265bd3c228b3\",\"status\":\"success\"}\n"
 }
