@@ -1,7 +1,7 @@
 name: Episodes Gribouland
 on:
-  # schedule:   (activé après l'essai réussi)
-  #   - cron: "10 0 * * *"        # chaque nuit vers 1 h 10 (heure de Paris)
+  schedule:
+    - cron: "10 0 * * *"        # chaque nuit vers 1 h 10 (heure de Paris)
   workflow_dispatch:
     inputs:
       date:
@@ -36,6 +36,7 @@ jobs:
             D=$(jq -r .date lancer.json); TRS=$(jq -r .tranches lancer.json)
             [ "$(jq -r '.prive // false' lancer.json)" = "true" ] && P=1
           fi
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(jq -r '.prive // false' mode.json 2>/dev/null)" = "true" ]; then P=1; fi
           if [ -z "$D" ] || [ "$D" = "null" ]; then D=$(TZ=Europe/Paris date +%F); fi
           if [ -z "$TRS" ] || [ "$TRS" = "null" ]; then TRS="P,M,G"; fi
           echo "date=$D" >> $GITHUB_OUTPUT
