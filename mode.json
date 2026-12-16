@@ -1,1 +1,1 @@
-{"prive": true, "note": "Mettre false pour publier en public automatiquement chaque nuit"}
+{"prive": false, "note": "Mettre true pour repasser en privé"}
