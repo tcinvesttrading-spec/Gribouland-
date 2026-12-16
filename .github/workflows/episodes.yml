@@ -67,18 +67,13 @@ jobs:
           if [ -z "$GRIBI_KEY" ]; then echo "::error title=Coffre::La cle secrete GRIBI_KEY est absente des reglages du projet"; exit 1; fi
           gpg --batch --quiet --passphrase "$GRIBI_KEY" -d prive.tar.gz.gpg | tar xz || { echo "::error title=Coffre::Cle GRIBI_KEY incorrecte"; exit 1; }
           test -f prive/moteur/episode.sh
+      - name: Place sur le disque
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost && df -h / | tail -1
       - name: Outils
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fluidsynth fluid-soundfont-gm fonts-montserrat libcairo2-dev pkg-config jq >/dev/null
-          pip install -q bpy==5.3.1 edge-tts mido scipy numpy pillow pycairo opencv-python-headless "audio-separator[cpu]" audioread
-      - name: Cache voix chantée
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/acevenv
-            ~/ACE-Step-1.5
-            ~/.cache/uvr
-          key: ace-v1
+          pip install -q bpy==5.3.1 edge-tts mido scipy numpy pillow pycairo opencv-python-headless "audio-separator[cpu]" audioread huggingface_hub
+          pip install -q --prefer-binary llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
       - name: Voix chantée (installation si besoin)
         run: |
           if [ ! -x ~/acevenv/bin/python ]; then
