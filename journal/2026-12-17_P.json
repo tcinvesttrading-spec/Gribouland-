@@ -1,0 +1,15 @@
+{
+ "n": 1004,
+ "tranche": "P",
+ "date": "2026-12-17",
+ "titre": "Les animaux de la forêt en hiver",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 27.5,
+  "p10_db": 11.2,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a282f3-debd-63a0-6600-6cfc3b1ba446\",\"id\":\"01a282f3-debd-63a0-6600-6cfc3b1ba446\",\"request_id\":\"01a282f3-debd-63a0-6600-6cfc3b1ba446\",\"status\":\"success\"}\n"
+}
