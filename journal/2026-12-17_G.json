@@ -1,0 +1,15 @@
+{
+ "n": 3004,
+ "tranche": "G",
+ "date": "2026-12-17",
+ "titre": "L'imparfait",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 26.2,
+  "p10_db": 10.6,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a28333-51d6-6d55-7d0c-9f6720cb7681\",\"id\":\"01a28333-51d6-6d55-7d0c-9f6720cb7681\",\"request_id\":\"01a28333-51d6-6d55-7d0c-9f6720cb7681\",\"status\":\"success\"}\n"
+}
