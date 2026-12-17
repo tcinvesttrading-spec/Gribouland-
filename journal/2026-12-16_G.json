@@ -3,14 +3,13 @@
  "tranche": "G",
  "date": "2026-12-16",
  "titre": "L'accord du participe passé avec être",
- "privacy": "private",
- "raisons": [
-  "essai : mis en privé volontairement"
- ],
+ "privacy": "public",
+ "raisons": [],
  "voix_musique": {
-  "mediane_db": 28.0,
-  "p10_db": 13.2,
-  "musique_extra_db": -12.0
+  "mediane_db": 26.4,
+  "p10_db": 11.7,
+  "musique_extra_db": -15.0
  },
- "zapier": "{\"attempt\":\"01a27d61-744c-3c7b-1596-460db34dac68\",\"id\":\"01a27d61-744c-3c7b-1596-460db34dac68\",\"request_id\":\"01a27d61-744c-3c7b-1596-460db34dac68\",\"status\":\"success\"}\n"
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a28171-c962-dc32-2e30-bbec07806dd0\",\"id\":\"01a28171-c962-dc32-2e30-bbec07806dd0\",\"request_id\":\"01a28171-c962-dc32-2e30-bbec07806dd0\",\"status\":\"success\"}\n"
 }
