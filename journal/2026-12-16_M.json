@@ -3,21 +3,13 @@
  "tranche": "M",
  "date": "2026-12-16",
  "titre": "son ou sont ?",
- "privacy": "private",
- "raisons": [
-  "essai : mis en privé volontairement"
- ],
+ "privacy": "public",
+ "raisons": [],
  "voix_musique": {
-  "mediane_db": 29.5,
-  "p10_db": 13.7,
+  "mediane_db": 27.0,
+  "p10_db": 11.7,
   "musique_extra_db": -15.0
  },
- "chant": {
-  "couverture": 1.0,
-  "lignes_chantees": 4,
-  "lignes_total": 4,
-  "graine": "graine_42",
-  "coupes_s": 0.0
- },
- "zapier": "{\"attempt\":\"01a28038-9957-65ef-ef20-563b143ae228\",\"id\":\"01a28038-9957-65ef-ef20-563b143ae228\",\"request_id\":\"01a28038-9957-65ef-ef20-563b143ae228\",\"status\":\"success\"}\n"
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a2815e-18b3-51e8-2b22-02d4ddf4e164\",\"id\":\"01a2815e-18b3-51e8-2b22-02d4ddf4e164\",\"request_id\":\"01a2815e-18b3-51e8-2b22-02d4ddf4e164\",\"status\":\"success\"}\n"
 }
