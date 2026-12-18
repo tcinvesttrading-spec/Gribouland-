@@ -3,13 +3,18 @@
  "tranche": "M",
  "date": "2026-12-17",
  "titre": "on ou ont ?",
- "privacy": "public",
- "raisons": [],
+ "privacy": "private",
+ "raisons": [
+  "contrôle : voix différente du texte en « ex2c » (55%) : attendu « donc j ecri on san t », entendu « donc j ecri un sant »",
+  "contrôle : voix différente du texte en « ex4c » (55%) : attendu « donc j ecri on san t », entendu « donc j ecri un sant »",
+  "contrôle : voix différente du texte en « q2_ans » (53%) : attendu « san t on peu dir on il l sapin bravo », entendu « sant on peu dir bravo »",
+  "essai : mis en privé volontairement"
+ ],
  "voix_musique": {
-  "mediane_db": 26.8,
+  "mediane_db": 26.5,
   "p10_db": 11.4,
   "musique_extra_db": -15.0
  },
  "chant": null,
- "zapier": "{\"attempt\":\"01a28315-1e62-5ae0-4aa8-3c76d49f6174\",\"id\":\"01a28315-1e62-5ae0-4aa8-3c76d49f6174\",\"request_id\":\"01a28315-1e62-5ae0-4aa8-3c76d49f6174\",\"status\":\"success\"}\n"
+ "zapier": "{\"attempt\":\"01a28983-173a-4d5c-dcf2-f9edfca2809b\",\"id\":\"01a28983-173a-4d5c-dcf2-f9edfca2809b\",\"request_id\":\"01a28983-173a-4d5c-dcf2-f9edfca2809b\",\"status\":\"success\"}\n"
 }
