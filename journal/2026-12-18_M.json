@@ -1,0 +1,15 @@
+{
+ "n": 2005,
+ "tranche": "M",
+ "date": "2026-12-18",
+ "titre": "Mini-dictée de Noël",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 26.9,
+  "p10_db": 11.5,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a28838-2437-c3c7-186b-d57c36e19fe7\",\"id\":\"01a28838-2437-c3c7-186b-d57c36e19fe7\",\"request_id\":\"01a28838-2437-c3c7-186b-d57c36e19fe7\",\"status\":\"success\"}\n"
+}
