@@ -1,0 +1,15 @@
+{
+ "n": 3005,
+ "tranche": "G",
+ "date": "2026-12-18",
+ "titre": "Dictée de Noël",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 27.1,
+  "p10_db": 12.6,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a2882c-a2f8-e945-105c-3cc6163c6847\",\"id\":\"01a2882c-a2f8-e945-105c-3cc6163c6847\",\"request_id\":\"01a2882c-a2f8-e945-105c-3cc6163c6847\",\"status\":\"success\"}\n"
+}
