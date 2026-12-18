@@ -3,13 +3,16 @@
  "tranche": "M",
  "date": "2026-12-18",
  "titre": "Mini-dictée de Noël",
- "privacy": "public",
- "raisons": [],
+ "privacy": "private",
+ "raisons": [
+  "script : segment manquant : q1_ans",
+  "essai : mis en privé volontairement"
+ ],
  "voix_musique": {
-  "mediane_db": 26.9,
-  "p10_db": 11.5,
+  "mediane_db": 26.5,
+  "p10_db": 11.2,
   "musique_extra_db": -15.0
  },
  "chant": null,
- "zapier": "{\"attempt\":\"01a28838-2437-c3c7-186b-d57c36e19fe7\",\"id\":\"01a28838-2437-c3c7-186b-d57c36e19fe7\",\"request_id\":\"01a28838-2437-c3c7-186b-d57c36e19fe7\",\"status\":\"success\"}\n"
+ "zapier": "{\"attempt\":\"01a289a4-7c22-27c9-cc1e-98d7703cf14c\",\"id\":\"01a289a4-7c22-27c9-cc1e-98d7703cf14c\",\"request_id\":\"01a289a4-7c22-27c9-cc1e-98d7703cf14c\",\"status\":\"success\"}\n"
 }
