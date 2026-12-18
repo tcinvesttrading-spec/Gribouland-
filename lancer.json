@@ -1,0 +1,4 @@
+{"prive": true, "essai": "refaire-zero-faute", "lots": [
+ {"date": "2026-12-16", "tranche": "P"}, {"date": "2026-12-17", "tranche": "P"}, {"date": "2026-12-18", "tranche": "P"},
+ {"date": "2026-12-17", "tranche": "M"}, {"date": "2026-12-18", "tranche": "M"},
+ {"date": "2026-12-17", "tranche": "G"}, {"date": "2026-12-18", "tranche": "G"}]}
