@@ -3,13 +3,15 @@
  "tranche": "G",
  "date": "2026-12-17",
  "titre": "L'imparfait",
- "privacy": "public",
- "raisons": [],
+ "privacy": "private",
+ "raisons": [
+  "essai : mis en privé volontairement"
+ ],
  "voix_musique": {
-  "mediane_db": 26.2,
-  "p10_db": 10.6,
+  "mediane_db": 26.5,
+  "p10_db": 11.5,
   "musique_extra_db": -15.0
  },
  "chant": null,
- "zapier": "{\"attempt\":\"01a28333-51d6-6d55-7d0c-9f6720cb7681\",\"id\":\"01a28333-51d6-6d55-7d0c-9f6720cb7681\",\"request_id\":\"01a28333-51d6-6d55-7d0c-9f6720cb7681\",\"status\":\"success\"}\n"
+ "zapier": "{\"attempt\":\"01a2896b-ec1a-5053-6fd7-305cdd83b67e\",\"id\":\"01a2896b-ec1a-5053-6fd7-305cdd83b67e\",\"request_id\":\"01a2896b-ec1a-5053-6fd7-305cdd83b67e\",\"status\":\"success\"}\n"
 }
