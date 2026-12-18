@@ -1,0 +1,15 @@
+{
+ "n": 1005,
+ "tranche": "P",
+ "date": "2026-12-18",
+ "titre": "La comptine de Noël de Gribi",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 27.1,
+  "p10_db": 10.7,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a287f4-a2e6-52b7-a5a2-46029c2d19b3\",\"id\":\"01a287f4-a2e6-52b7-a5a2-46029c2d19b3\",\"request_id\":\"01a287f4-a2e6-52b7-a5a2-46029c2d19b3\",\"status\":\"success\"}\n"
+}
