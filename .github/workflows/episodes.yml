@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       date: ${{ steps.p.outputs.date }}
-      tranches: ${{ steps.p.outputs.tranches }}
+      lots: ${{ steps.p.outputs.lots }}
       prive: ${{ steps.p.outputs.prive }}
     steps:
       - uses: actions/checkout@v4
@@ -41,7 +41,10 @@ jobs:
           if [ -z "$TRS" ] || [ "$TRS" = "null" ]; then TRS="P,M,G"; fi
           echo "date=$D" >> $GITHUB_OUTPUT
           echo "prive=$P" >> $GITHUB_OUTPUT
-          echo "tranches=$(echo -n "$TRS" | jq -Rc 'split(",")')" >> $GITHUB_OUTPUT
+          LOTS=$(echo -n "$TRS" | jq -Rc --arg d "$D" 'split(",") | map({date: $d, tranche: .})')
+          # plusieurs épisodes à refaire d'un coup : lancer.json {"lots": [{"date": "...", "tranche": "P"}, ...]}
+          if [ -f lancer.json ] && [ "${{ github.event_name }}" = "push" ] && [ "$(jq -r '.lots // empty | length' lancer.json)" != "" ]; then LOTS=$(jq -c .lots lancer.json); fi
+          echo "lots=$LOTS" >> $GITHUB_OUTPUT
   episode:
     needs: plan
     runs-on: ubuntu-latest
@@ -49,7 +52,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        tranche: ${{ fromJson(needs.plan.outputs.tranches) }}
+        lot: ${{ fromJson(needs.plan.outputs.lots) }}
     env:
       GH_TOKEN: ${{ github.token }}
       GITHUB_TOKEN: ${{ github.token }}
@@ -84,18 +87,18 @@ jobs:
       - name: Episode
         run: |
           set -o pipefail
-          bash prive/moteur/episode.sh ${{ matrix.tranche }} ${{ needs.plan.outputs.date }} 2>&1 | tee episode.log
+          bash prive/moteur/episode.sh ${{ matrix.lot.tranche }} ${{ matrix.lot.date }} 2>&1 | tee episode.log
       - name: Journal
         if: always()
         run: |
           [ -f episode.log ] && echo "::notice title=Fin du journal::$(tail -c 3000 episode.log | tr '\n' '|' | tr -d ':')" || true
-          mkdir -p /tmp/j && J=/tmp/j/${{ needs.plan.outputs.date }}_${{ matrix.tranche }}.json
-          if [ -f ~/ep_${{ matrix.tranche }}/rapport.json ]; then cp ~/ep_${{ matrix.tranche }}/rapport.json $J; else
+          mkdir -p /tmp/j && J=/tmp/j/${{ matrix.lot.date }}_${{ matrix.lot.tranche }}.json
+          if [ -f ~/ep_${{ matrix.lot.tranche }}/rapport.json ]; then cp ~/ep_${{ matrix.lot.tranche }}/rapport.json $J; else
             jq -n --arg t "$(tail -40 episode.log 2>/dev/null | cut -c1-300)" '{echec: true, fin_du_journal: $t}' > $J; fi
           git config user.name gribouland-robot; git config user.email robot@gribouland.invalid
           for i in 1 2 3 4 5; do
             if git fetch -q origin journal 2>/dev/null; then git checkout -q -B journal origin/journal; else git checkout -q --orphan journal; git rm -rqf . >/dev/null 2>&1 || true; fi
             mkdir -p journal; cp $J journal/
-            git add journal && git commit -qm "journal ${{ needs.plan.outputs.date }} ${{ matrix.tranche }}" && git push -q origin journal && break
+            git add journal && git commit -qm "journal ${{ matrix.lot.date }} ${{ matrix.lot.tranche }}" && git push -q origin journal && break
             sleep $((RANDOM % 20 + 5))
           done
