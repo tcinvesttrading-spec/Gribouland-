@@ -3,13 +3,15 @@
  "tranche": "P",
  "date": "2026-12-18",
  "titre": "La comptine de Noël de Gribi",
- "privacy": "public",
- "raisons": [],
+ "privacy": "private",
+ "raisons": [
+  "essai : mis en privé volontairement"
+ ],
  "voix_musique": {
-  "mediane_db": 27.1,
-  "p10_db": 10.7,
+  "mediane_db": 26.8,
+  "p10_db": 11.9,
   "musique_extra_db": -15.0
  },
  "chant": null,
- "zapier": "{\"attempt\":\"01a287f4-a2e6-52b7-a5a2-46029c2d19b3\",\"id\":\"01a287f4-a2e6-52b7-a5a2-46029c2d19b3\",\"request_id\":\"01a287f4-a2e6-52b7-a5a2-46029c2d19b3\",\"status\":\"success\"}\n"
+ "zapier": "{\"attempt\":\"01a2897a-e49b-a6ee-49b6-5dc73153c752\",\"id\":\"01a2897a-e49b-a6ee-49b6-5dc73153c752\",\"request_id\":\"01a2897a-e49b-a6ee-49b6-5dc73153c752\",\"status\":\"success\"}\n"
 }
