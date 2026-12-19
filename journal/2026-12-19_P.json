@@ -1,0 +1,15 @@
+{
+ "n": 1006,
+ "tranche": "P",
+ "date": "2026-12-19",
+ "titre": "Dessine le sapin de Gribi",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 26.7,
+  "p10_db": 10.8,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a28d28-46b7-b371-9f17-3f487fb27c28\",\"id\":\"01a28d28-46b7-b371-9f17-3f487fb27c28\",\"request_id\":\"01a28d28-46b7-b371-9f17-3f487fb27c28\",\"status\":\"success\"}\n"
+}
