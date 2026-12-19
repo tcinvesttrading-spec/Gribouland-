@@ -1,0 +1,17 @@
+{
+ "n": 3006,
+ "tranche": "G",
+ "date": "2026-12-19",
+ "titre": "Coloriage mystère : le passé composé",
+ "privacy": "private",
+ "raisons": [
+  "contrôle : voix différente du texte en « regle2c » (50%) : attendu « on ajout un e tomb », entendu « un ajoutin tomb »"
+ ],
+ "voix_musique": {
+  "mediane_db": 26.1,
+  "p10_db": 11.5,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a28d75-896a-4bb2-5a40-0d05c8bba0aa\",\"id\":\"01a28d75-896a-4bb2-5a40-0d05c8bba0aa\",\"request_id\":\"01a28d75-896a-4bb2-5a40-0d05c8bba0aa\",\"status\":\"success\"}\n"
+}
