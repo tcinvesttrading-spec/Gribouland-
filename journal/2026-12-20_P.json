@@ -1,0 +1,18 @@
+{
+ "n": 1007,
+ "tranche": "P",
+ "date": "2026-12-20",
+ "titre": "Le grand quiz de la semaine : Noël au pôle Nord",
+ "privacy": "private",
+ "raisons": [
+  "contrôle : voix différente du texte en « q3 » (50%) : attendu « kel joue roul sur l rail », entendu « kell jouet roulen sur l rail »",
+  "contrôle : voix différente du texte en « q4 » (50%) : attendu « kel joue es dou e on l calin », entendu « kell jouet aiden ou e on l calin »"
+ ],
+ "voix_musique": {
+  "mediane_db": 26.7,
+  "p10_db": 11.6,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a292ae-58d9-8fd0-8b49-285a16ba3f29\",\"id\":\"01a292ae-58d9-8fd0-8b49-285a16ba3f29\",\"request_id\":\"01a292ae-58d9-8fd0-8b49-285a16ba3f29\",\"status\":\"success\"}\n"
+}
