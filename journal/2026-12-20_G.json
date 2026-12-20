@@ -1,0 +1,15 @@
+{
+ "n": 3007,
+ "tranche": "G",
+ "date": "2026-12-20",
+ "titre": "Le grand quiz de la semaine : Noël au pôle Nord",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 26.9,
+  "p10_db": 12.9,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a29260-7b86-6138-3fb6-66b7f3945287\",\"id\":\"01a29260-7b86-6138-3fb6-66b7f3945287\",\"request_id\":\"01a29260-7b86-6138-3fb6-66b7f3945287\",\"status\":\"success\"}\n"
+}
