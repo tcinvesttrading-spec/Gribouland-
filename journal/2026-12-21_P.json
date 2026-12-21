@@ -1,0 +1,15 @@
+{
+ "n": 1008,
+ "tranche": "P",
+ "date": "2026-12-21",
+ "titre": "Compte les cadeaux de 1 à 5",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 26.4,
+  "p10_db": 10.4,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a29778-2a8f-9cb0-d39d-9eb306fb3e07\",\"id\":\"01a29778-2a8f-9cb0-d39d-9eb306fb3e07\",\"request_id\":\"01a29778-2a8f-9cb0-d39d-9eb306fb3e07\",\"status\":\"success\"}\n"
+}
