@@ -1,0 +1,15 @@
+{
+ "n": 3008,
+ "tranche": "G",
+ "date": "2026-12-21",
+ "titre": "La multiplication posée par un nombre à 1 chiffre",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 26.4,
+  "p10_db": 10.4,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a297d3-de8d-293e-20e3-eb52dd7e5d89\",\"id\":\"01a297d3-de8d-293e-20e3-eb52dd7e5d89\",\"request_id\":\"01a297d3-de8d-293e-20e3-eb52dd7e5d89\",\"status\":\"success\"}\n"
+}
