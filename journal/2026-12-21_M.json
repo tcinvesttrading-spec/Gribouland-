@@ -1,0 +1,15 @@
+{
+ "n": 2008,
+ "tranche": "M",
+ "date": "2026-12-21",
+ "titre": "L'addition posée sans retenue",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 26.7,
+  "p10_db": 13.5,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a2979b-b6c3-c0fa-97a7-290edc7f445e\",\"id\":\"01a2979b-b6c3-c0fa-97a7-290edc7f445e\",\"request_id\":\"01a2979b-b6c3-c0fa-97a7-290edc7f445e\",\"status\":\"success\"}\n"
+}
