@@ -1,0 +1,19 @@
+{
+ "n": 3009,
+ "tranche": "G",
+ "date": "2026-12-22",
+ "titre": "La multiplication posée par un nombre à 2 chiffres",
+ "privacy": "private",
+ "raisons": [
+  "script : calcul faux : 124 × 23 = 2 (juste : 2852)",
+  "contrôle : voix différente du texte en « q1_ans » (29%) : attendu « 1 240 2 688 egal 3 928 bravo », entendu « 1240 plu 2688 egal 3928 bravo »",
+  "contrôle : voix différente du texte en « q2_ans » (29%) : attendu « 1 320 3 300 egal 4 620 bravo », entendu « 1320 plu 3300 egal 4600 bravo »"
+ ],
+ "voix_musique": {
+  "mediane_db": 26.8,
+  "p10_db": 11.6,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a29d46-f0f8-5ba3-4112-c6b09bcc51b4\",\"id\":\"01a29d46-f0f8-5ba3-4112-c6b09bcc51b4\",\"request_id\":\"01a29d46-f0f8-5ba3-4112-c6b09bcc51b4\",\"status\":\"success\"}\n"
+}
