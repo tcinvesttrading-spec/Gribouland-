@@ -1,0 +1,27 @@
+{
+ "n": 2009,
+ "tranche": "M",
+ "date": "2026-12-22",
+ "titre": "L'addition posée avec retenue",
+ "privacy": "private",
+ "raisons": [
+  "script : calcul faux : 3 + 1 = 8 (juste : 4)",
+  "script : calcul faux : 3 + 1 = 8 (juste : 4)",
+  "script : calcul faux : 3 + 1 = 9 (juste : 4)",
+  "script : calcul faux : 4 + 1 = 7 (juste : 5)",
+  "script : calcul faux : 3 + 1 = 9 (juste : 4)",
+  "script : calcul faux : 3 + 1 = 8 (juste : 4)",
+  "script : calcul faux : 3 + 1 = 8 (juste : 4)",
+  "script : calcul faux : 4 + 1 = 7 (juste : 5)",
+  "script : carte différente de la voix : regle2",
+  "script : carte différente de la voix : regle2b",
+  "contrôle : voix différente du texte en « q2_ans » (50%) : attendu « 74 bravo », entendu « 64 bravo »"
+ ],
+ "voix_musique": {
+  "mediane_db": 26.0,
+  "p10_db": 9.4,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a29d08-3424-f764-c383-7a944cef76f1\",\"id\":\"01a29d08-3424-f764-c383-7a944cef76f1\",\"request_id\":\"01a29d08-3424-f764-c383-7a944cef76f1\",\"status\":\"success\"}\n"
+}
