@@ -1,0 +1,15 @@
+{
+ "n": 1009,
+ "tranche": "P",
+ "date": "2026-12-22",
+ "titre": "Les formes des paquets",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 26.8,
+  "p10_db": 10.7,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a29cb7-a177-1c19-4d81-f087dbf391b7\",\"id\":\"01a29cb7-a177-1c19-4d81-f087dbf391b7\",\"request_id\":\"01a29cb7-a177-1c19-4d81-f087dbf391b7\",\"status\":\"success\"}\n"
+}
