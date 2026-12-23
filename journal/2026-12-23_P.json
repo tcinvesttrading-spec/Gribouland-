@@ -1,0 +1,17 @@
+{
+ "n": 1010,
+ "tranche": "P",
+ "date": "2026-12-23",
+ "titre": "Grand, moyen, petit",
+ "privacy": "private",
+ "raisons": [
+  "contrôle : voix différente du texte en « mot1r » (0%) : attendu « repet avec moi gran », entendu «  »"
+ ],
+ "voix_musique": {
+  "mediane_db": 26.6,
+  "p10_db": 10.6,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a2a1d3-adaf-3394-2973-c23580d52de0\",\"id\":\"01a2a1d3-adaf-3394-2973-c23580d52de0\",\"request_id\":\"01a2a1d3-adaf-3394-2973-c23580d52de0\",\"status\":\"success\"}\n"
+}
