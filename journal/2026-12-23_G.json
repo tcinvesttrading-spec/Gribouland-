@@ -1,0 +1,17 @@
+{
+ "n": 3010,
+ "tranche": "G",
+ "date": "2026-12-23",
+ "titre": "La division",
+ "privacy": "private",
+ "raisons": [
+  "contrôle : voix différente du texte en « intro » (40%) : attendu « la division c es partag ekitablemen », entendu « division s partage ekitablemen »"
+ ],
+ "voix_musique": {
+  "mediane_db": 27.4,
+  "p10_db": 12.6,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a2a21e-9863-e926-1bec-59aecc1a2363\",\"id\":\"01a2a21e-9863-e926-1bec-59aecc1a2363\",\"request_id\":\"01a2a21e-9863-e926-1bec-59aecc1a2363\",\"status\":\"success\"}\n"
+}
