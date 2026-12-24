@@ -1,0 +1,15 @@
+{
+ "n": 1011,
+ "tranche": "P",
+ "date": "2026-12-24",
+ "titre": "Compte jusqu'à 10 avec les boules du sapin",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 26.5,
+  "p10_db": 11.2,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a2a73b-93fd-a711-c245-672305fea30b\",\"id\":\"01a2a73b-93fd-a711-c245-672305fea30b\",\"request_id\":\"01a2a73b-93fd-a711-c245-672305fea30b\",\"status\":\"success\"}\n"
+}
