@@ -1,0 +1,15 @@
+{
+ "n": 3011,
+ "tranche": "G",
+ "date": "2026-12-24",
+ "titre": "La division posée",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 26.0,
+  "p10_db": 11.2,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a2a794-62a4-405b-af35-c0df08195379\",\"id\":\"01a2a794-62a4-405b-af35-c0df08195379\",\"request_id\":\"01a2a794-62a4-405b-af35-c0df08195379\",\"status\":\"success\"}\n"
+}
