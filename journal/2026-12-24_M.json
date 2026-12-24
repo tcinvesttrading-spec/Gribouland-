@@ -1,0 +1,31 @@
+{
+ "n": 2011,
+ "tranche": "M",
+ "date": "2026-12-24",
+ "titre": "La soustraction posée avec retenue",
+ "privacy": "private",
+ "raisons": [
+  "script : calcul faux : 2 − 7 = 5 (juste : -5)",
+  "script : calcul faux : 2 − 7 = 5 (juste : -5)",
+  "contrôle : voix différente du texte en « regle1 » (50%) : attendu « on retenu 1 d 6 l dizain 6 devien 5 », entendu « on reteni un d si l dizain si devien cinq »",
+  "contrôle : voix différente du texte en « regle1c » (54%) : attendu « 52 moin 27 egal 25 on retenu 1 d 5 5 devien 4 », entendu « 52 moi 27 egal 25 on reteni un d cinq cinq devien katr »",
+  "contrôle : voix différente du texte en « regle2c » (45%) : attendu « 02 moin 7 egal 5 on me 5 en desou », entendu « zero deu moi c es egal cinq on me cinq en desou »",
+  "contrôle : voix différente du texte en « regle3 » (50%) : attendu « on retenu 1 d 6 l dizain 6 devien 5 », entendu « on reteni un d si l dizain si devien cinq »",
+  "contrôle : voix différente du texte en « astuceb » (50%) : attendu « on retenu 1 d 6 l dizain 6 devien 5 », entendu « on reteni un d si l dizain si devien cinq »",
+  "contrôle : voix différente du texte en « ex1b » (50%) : attendu « on retenu 1 d 6 l dizain 6 devien 5 », entendu « on reteni un d si l dizain si devien cinq »",
+  "contrôle : voix différente du texte en « ex2b » (50%) : attendu « on retenu 1 d 8 l dizain 8 devien 7 », entendu « on reteni un d hui l dizain hui devien sep »",
+  "contrôle : voix différente du texte en « ex3b » (50%) : attendu « on retenu 1 d 5 l dizain 5 devien 4 », entendu « on reteni un d cinq l dizain cinq devien katr »",
+  "contrôle : voix différente du texte en « ex4b » (50%) : attendu « on retenu 1 d 5 l dizain 5 devien 4 », entendu « on reteni un d cinq l dizain cinq devien katr »",
+  "contrôle : voix différente du texte en « resumeb » (50%) : attendu « on retenu 1 d 6 l dizain 6 devien 5 », entendu « on reteni un d si l dizain si devien cinq »",
+  "contrôle : voix différente du texte en « q1_ans » (40%) : attendu « 25 bravo », entendu « ving cinq bravo »",
+  "contrôle : voix différente du texte en « q2_ans » (40%) : attendu « 24 bravo », entendu « ving katr bravo »",
+  "contrôle : voix différente du texte en « q3_ans » (40%) : attendu « 17 bravo », entendu « di sep bravo »"
+ ],
+ "voix_musique": {
+  "mediane_db": 26.5,
+  "p10_db": 11.4,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a2a783-7b35-9312-adfe-be2c2d415eb2\",\"id\":\"01a2a783-7b35-9312-adfe-be2c2d415eb2\",\"request_id\":\"01a2a783-7b35-9312-adfe-be2c2d415eb2\",\"status\":\"success\"}\n"
+}
