@@ -1,0 +1,15 @@
+{
+ "n": 3012,
+ "tranche": "G",
+ "date": "2026-12-25",
+ "titre": "Problèmes du traîneau",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 27.4,
+  "p10_db": 12.6,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a2ac56-d02f-4736-ad73-073dadf0d489\",\"id\":\"01a2ac56-d02f-4736-ad73-073dadf0d489\",\"request_id\":\"01a2ac56-d02f-4736-ad73-073dadf0d489\",\"status\":\"success\"}\n"
+}
