@@ -1,0 +1,15 @@
+{
+ "n": 2012,
+ "tranche": "M",
+ "date": "2026-12-25",
+ "titre": "Problèmes de Noël",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 26.4,
+  "p10_db": 11.5,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a2ac22-3577-1e79-527a-9db0f2eb1a7c\",\"id\":\"01a2ac22-3577-1e79-527a-9db0f2eb1a7c\",\"request_id\":\"01a2ac22-3577-1e79-527a-9db0f2eb1a7c\",\"status\":\"success\"}\n"
+}
