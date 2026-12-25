@@ -1,0 +1,15 @@
+{
+ "n": 1012,
+ "tranche": "P",
+ "date": "2026-12-25",
+ "titre": "Plus ou moins ? Qui a le plus de cadeaux ?",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 26.8,
+  "p10_db": 12.8,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a2ac0c-2380-e158-f9de-dfc8843d2e3b\",\"id\":\"01a2ac0c-2380-e158-f9de-dfc8843d2e3b\",\"request_id\":\"01a2ac0c-2380-e158-f9de-dfc8843d2e3b\",\"status\":\"success\"}\n"
+}
