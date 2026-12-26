@@ -1,0 +1,22 @@
+{
+ "n": 2013,
+ "tranche": "M",
+ "date": "2026-12-26",
+ "titre": "Coloriage magique dinosaure : les additions",
+ "privacy": "private",
+ "raisons": [
+  "script : calcul faux : 5 + 1 = 8 (juste : 6)",
+  "script : calcul faux : 3 + 1 = 6 (juste : 4)",
+  "script : calcul faux : 5 + 1 = 10 (juste : 6)",
+  "script : calcul faux : 3 + 1 = 6 (juste : 4)",
+  "script : calcul faux : 3 + 1 = 6 (juste : 4)",
+  "script : calcul faux : 5 + 1 = 10 (juste : 6)"
+ ],
+ "voix_musique": {
+  "mediane_db": 26.6,
+  "p10_db": 9.9,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a2b1ce-34ab-e923-3734-833f63c9dd69\",\"id\":\"01a2b1ce-34ab-e923-3734-833f63c9dd69\",\"request_id\":\"01a2b1ce-34ab-e923-3734-833f63c9dd69\",\"status\":\"success\"}\n"
+}
