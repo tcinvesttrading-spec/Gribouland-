@@ -1,0 +1,15 @@
+{
+ "n": 3013,
+ "tranche": "G",
+ "date": "2026-12-26",
+ "titre": "Le défi du traîneau : les 4 opérations",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 26.6,
+  "p10_db": 14.5,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a2b1f5-99c3-e404-6db7-f3d09d458295\",\"id\":\"01a2b1f5-99c3-e404-6db7-f3d09d458295\",\"request_id\":\"01a2b1f5-99c3-e404-6db7-f3d09d458295\",\"status\":\"success\"}\n"
+}
