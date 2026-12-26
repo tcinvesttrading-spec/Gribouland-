@@ -1,0 +1,15 @@
+{
+ "n": 1013,
+ "tranche": "P",
+ "date": "2026-12-26",
+ "titre": "Dessine un cadeau avec Gribi (un carré et un ruban)",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 27.1,
+  "p10_db": 11.0,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a2b119-64d0-e5d8-ed70-ea31f21fc5a3\",\"id\":\"01a2b119-64d0-e5d8-ed70-ea31f21fc5a3\",\"request_id\":\"01a2b119-64d0-e5d8-ed70-ea31f21fc5a3\",\"status\":\"success\"}\n"
+}
