@@ -1,0 +1,45 @@
+{
+ "n": 2017,
+ "tranche": "M",
+ "date": "2026-12-30",
+ "titre": "Le pluriel en -x",
+ "privacy": "private",
+ "raisons": [
+  "contrôle : voix différente du texte en « e12 » (31%) : attendu « Joujou. », entendu «  Chuchou »"
+ ],
+ "voix_musique": {
+  "mediane_db": 25.7,
+  "p10_db": 11.9,
+  "musique_extra_db": -15.0
+ },
+ "duree": 99.1,
+ "controle": {
+  "problemes": [
+   "voix différente du texte en « e12 » (31%) : attendu « Joujou. », entendu «  Chuchou »"
+  ],
+  "ressemblance_voix": {
+   "e01": 1.0,
+   "e02": 0.87,
+   "e03": 1.0,
+   "e04": 0.99,
+   "e05": 0.95,
+   "e06": 0.85,
+   "e07": 1.0,
+   "e08": 1.0,
+   "e09": 1.0,
+   "e10": 1.0,
+   "e11": 1.0,
+   "e12": 0.31,
+   "e13": 0.86,
+   "e14": 0.94,
+   "e15": 0.9,
+   "e16": 1.0,
+   "e17": 0.94,
+   "e18": 1.0,
+   "e19": 0.83,
+   "e20": 1.0,
+   "e21": 1.0,
+   "e22": 1.0
+  }
+ }
+}
