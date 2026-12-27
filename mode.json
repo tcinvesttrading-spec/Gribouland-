@@ -1,1 +1,6 @@
-{"prive": false, "envoi": false, "note": "prive : true pour tout mettre en privé ; envoi : true pour laisser partir la file vers YouTube"}
+{
+ "prive": false,
+ "envoi": true,
+ "envoi_a_partir_du": "2026-12-29T10:30",
+ "note": "prive : true pour tout mettre en privé ; envoi : true pour laisser partir la file vers YouTube, à partir de la date indiquée (heure UTC)"
+}
