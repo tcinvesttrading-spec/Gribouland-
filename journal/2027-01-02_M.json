@@ -1,0 +1,37 @@
+{
+ "n": 2020,
+ "tranche": "M",
+ "date": "2027-01-02",
+ "titre": "Coloriage magique : singulier ou pluriel ?",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 27.0,
+  "p10_db": 11.4,
+  "musique_extra_db": -15.0
+ },
+ "duree": 123.5,
+ "controle": {
+  "problemes": [],
+  "ressemblance_voix": {
+   "e01": 0.99,
+   "e02": 0.95,
+   "e03": 0.94,
+   "e04": 0.97,
+   "e05": 0.88,
+   "e06": 0.97,
+   "e07": 0.96,
+   "e08": 1.0,
+   "e09": 1.0,
+   "e10": 0.91,
+   "e11": 0.97,
+   "e12": 0.9,
+   "e13": 0.93,
+   "e14": 0.88,
+   "e15": 0.92,
+   "e16": 1.0,
+   "e17": 0.94,
+   "e18": 1.0
+  }
+ }
+}
