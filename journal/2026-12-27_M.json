@@ -1,0 +1,39 @@
+{
+ "n": 2014,
+ "tranche": "M",
+ "date": "2026-12-27",
+ "titre": "Le grand quiz de la semaine : Les cadeaux de Noël",
+ "privacy": "private",
+ "raisons": [
+  "script : carte différente de la voix : q1_ans",
+  "script : carte différente de la voix : q2_ans",
+  "script : carte différente de la voix : q3_ans",
+  "script : carte différente de la voix : q4_ans",
+  "script : carte différente de la voix : q5_ans",
+  "script : carte différente de la voix : q6_ans",
+  "script : carte différente de la voix : q7_ans",
+  "script : carte différente de la voix : q9_ans",
+  "script : carte différente de la voix : q10_ans",
+  "contrôle : voix différente du texte en « q1 » (55%) : attendu « premier kestion 2 3 egal », entendu « premier kestion deu plu troi egal »",
+  "contrôle : voix différente du texte en « q1_ans » (36%) : attendu « 2 3 egal 5 bravo », entendu « deu plu troi egal cinq bravo »",
+  "contrôle : voix différente du texte en « q2 » (55%) : attendu « deuxiem kestion 4 5 egal », entendu « deuxiem kestion katr plu cinq egal »",
+  "contrôle : voix différente du texte en « q2_ans » (36%) : attendu « 4 5 egal 9 bravo », entendu « katr plu cinq egal neuf bravo »",
+  "contrôle : voix différente du texte en « q3_ans » (50%) : attendu « 7 moin 2 egal 5 bravo », entendu « sep moin deu egal cinq bravo »",
+  "contrôle : voix différente du texte en « q4_ans » (50%) : attendu « 9 moin 4 egal 5 bravo », entendu « neuf moin katr egal cinq bravo »",
+  "contrôle : voix différente du texte en « q5 » (59%) : attendu « cinkiem kestion 3 2 egal 5 si j ajout 1 d plu combien f 3 3 », entendu « cinkiem kestion troi plu deu egal cinq si j ajout un d plu combien f troi plu tr »",
+  "contrôle : voix différente du texte en « q5_ans » (33%) : attendu « 3 3 egal 6 bravo », entendu « tro plu troi egal si bravo bravo »",
+  "contrôle : voix différente du texte en « q6 » (53%) : attendu « sixiem kestion 5 4 egal 9 si j retir 2 combien f 5 2 », entendu « sixiem kestion cinq plu katr egal neuf si j retir deu combien f cinq plu deu »",
+  "contrôle : voix différente du texte en « q6_ans » (36%) : attendu « 5 2 egal 7 bravo », entendu « cinq plu deu egal sep bravo »",
+  "contrôle : voix différente du texte en « q7_ans » (50%) : attendu « 8 moin 3 egal 5 bravo », entendu « hui moin troi egal cinq bravo »",
+  "contrôle : voix différente du texte en « q8_ans » (50%) : attendu « 10 moin 2 egal 8 bravo », entendu « di moin deu egal hui bravo »",
+  "contrôle : voix différente du texte en « q9_ans » (36%) : attendu « 4 3 egal 7 bravo », entendu « katr plu troi egal sep bravo »",
+  "contrôle : voix différente du texte en « q10_ans » (50%) : attendu « 9 moin 4 egal 5 bravo », entendu « neuf moin katr egal cinq bravo »"
+ ],
+ "voix_musique": {
+  "mediane_db": 26.7,
+  "p10_db": 9.8,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a2b6b0-c31e-bf54-4824-ade056450436\",\"id\":\"01a2b6b0-c31e-bf54-4824-ade056450436\",\"request_id\":\"01a2b6b0-c31e-bf54-4824-ade056450436\",\"status\":\"success\"}\n"
+}
