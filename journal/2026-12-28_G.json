@@ -5,31 +5,31 @@
  "titre": "Le futur simple",
  "privacy": "private",
  "raisons": [
-  "contrôle : voix différente du texte en « e06 » (35%) : attendu « Tu chanteras. », entendu «  Tu sois ta. »"
+  "contrôle : voix différente du texte en « e06 » (22%) : attendu « Tu chanteras. », entendu «  Jishouta. »"
  ],
  "voix_musique": {
-  "mediane_db": 26.7,
-  "p10_db": 11.4,
+  "mediane_db": 26.8,
+  "p10_db": 11.3,
   "musique_extra_db": -15.0
  },
  "duree": 108.8,
  "controle": {
   "problemes": [
-   "voix différente du texte en « e06 » (35%) : attendu « Tu chanteras. », entendu «  Tu sois ta. »"
+   "voix différente du texte en « e06 » (22%) : attendu « Tu chanteras. », entendu «  Jishouta. »"
   ],
   "ressemblance_voix": {
    "e01": 1.0,
    "e02": 1.0,
    "e03": 1.0,
    "e04": 0.97,
-   "e05": 0.86,
-   "e06": 0.35,
+   "e05": 1.0,
+   "e06": 0.22,
    "e07": 1.0,
    "e08": 1.0,
    "e09": 0.89,
    "e10": 0.78,
-   "e11": 0.93,
-   "e12": 0.98,
+   "e11": 0.95,
+   "e12": 0.99,
    "e13": 0.96,
    "e14": 1.0,
    "e15": 0.84,
@@ -37,8 +37,8 @@
    "e17": 1.0,
    "e18": 0.95,
    "e19": 0.96,
-   "e20": 0.94,
-   "e21": 1.0,
+   "e20": 0.92,
+   "e21": 0.96,
    "e22": 1.0,
    "e23": 1.0,
    "e24": 1.0,
