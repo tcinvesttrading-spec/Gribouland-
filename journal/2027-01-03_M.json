@@ -1,0 +1,32 @@
+{
+ "n": 2021,
+ "tranche": "M",
+ "date": "2027-01-03",
+ "titre": "Le grand quiz de la semaine : L'hiver et le Nouvel An",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 25.7,
+  "p10_db": 12.6,
+  "musique_extra_db": -15.0
+ },
+ "duree": 95.2,
+ "controle": {
+  "problemes": [],
+  "ressemblance_voix": {
+   "e01": 1.0,
+   "e02": 1.0,
+   "e03": 0.86,
+   "e04": 0.97,
+   "e05": 1.0,
+   "e06": 1.0,
+   "e07": 0.83,
+   "e08": 0.92,
+   "e09": 1.0,
+   "e10": 0.92,
+   "e11": 0.97,
+   "e12": 1.0,
+   "e13": 1.0
+  }
+ }
+}
