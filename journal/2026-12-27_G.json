@@ -1,0 +1,15 @@
+{
+ "n": 3014,
+ "tranche": "G",
+ "date": "2026-12-27",
+ "titre": "Le grand quiz de la semaine : Les cadeaux de Noël",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 26.8,
+  "p10_db": 11.6,
+  "musique_extra_db": -15.0
+ },
+ "chant": null,
+ "zapier": "{\"attempt\":\"01a2b64a-f208-0069-8e80-e8891557e161\",\"id\":\"01a2b64a-f208-0069-8e80-e8891557e161\",\"request_id\":\"01a2b64a-f208-0069-8e80-e8891557e161\",\"status\":\"success\"}\n"
+}
