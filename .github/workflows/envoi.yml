@@ -1,0 +1,33 @@
+name: Envoi YouTube
+on:
+  schedule:                          # 4 envois par jour, un seul à la fois (YouTube via Zapier : 5 par jour maximum)
+    - cron: "37 6 * * *"
+    - cron: "37 10 * * *"
+    - cron: "37 14 * * *"
+    - cron: "37 17 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - envoyer
+permissions:
+  contents: write
+concurrency:
+  group: envoi
+  cancel-in-progress: false
+jobs:
+  envoi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Envoi suivant
+        env:
+          GRIBI_KEY: ${{ secrets.GRIBI_KEY || vars.GRIBI_KEY || secrets.gribi_key }}
+        run: |
+          gpg --batch --quiet --passphrase "$GRIBI_KEY" -d prive.tar.gz.gpg | tar xz
+          git fetch -q origin journal && git worktree add -q -B journal /tmp/j origin/journal
+          python3 prive/moteur/envoi.py /tmp/j | tee envoi.log
+          echo "::notice title=Envoi::$(tail -1 envoi.log)"
+          cd /tmp/j && git config user.name gribouland-robot && git config user.email robot@gribouland.invalid
+          git add -A && (git diff --cached --quiet || (git commit -qm "envoi" && for i in 1 2 3 4; do git push -q origin journal && break; sleep 5; git pull -q --rebase origin journal; done))

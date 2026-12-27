@@ -1,1 +1,1 @@
-{"prive": false, "note": "Mettre true pour repasser en privé"}
+{"prive": false, "envoi": false, "note": "prive : true pour tout mettre en privé ; envoi : true pour laisser partir la file vers YouTube"}

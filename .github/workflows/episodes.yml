@@ -96,9 +96,12 @@ jobs:
           if [ -f ~/ep_${{ matrix.lot.tranche }}/rapport.json ]; then cp ~/ep_${{ matrix.lot.tranche }}/rapport.json $J; else
             jq -n --arg t "$(tail -40 episode.log 2>/dev/null | cut -c1-300)" '{echec: true, fin_du_journal: $t}' > $J; fi
           git config user.name gribouland-robot; git config user.email robot@gribouland.invalid
-          for i in 1 2 3 4 5; do
+          for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
             if git fetch -q origin journal 2>/dev/null; then git checkout -q -B journal origin/journal; else git checkout -q --orphan journal; git rm -rqf . >/dev/null 2>&1 || true; fi
-            mkdir -p journal; cp $J journal/
-            git add journal && git commit -qm "journal ${{ matrix.lot.date }} ${{ matrix.lot.tranche }}" && git push -q origin journal && break
+            mkdir -p journal file; cp $J journal/
+            if [ -f ~/ep_${{ matrix.lot.tranche }}/envois.json ]; then
+              jq -c '.[]' ~/ep_${{ matrix.lot.tranche }}/envois.json | while read -r L; do echo "$L" | jq . > "file/$(echo "$L" | jq -r '(.n|tostring)+"_"+.genre').json"; done
+            fi
+            git add journal file && git commit -qm "journal ${{ matrix.lot.date }} ${{ matrix.lot.tranche }}" && git push -q origin journal && break
             sleep $((RANDOM % 20 + 5))
           done
