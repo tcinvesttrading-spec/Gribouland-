@@ -1,0 +1,33 @@
+{
+ "n": 3020,
+ "tranche": "G",
+ "date": "2027-01-02",
+ "titre": "Le défi du futur : mots croisés",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 25.8,
+  "p10_db": 9.5,
+  "musique_extra_db": -15.0
+ },
+ "duree": 110.5,
+ "controle": {
+  "problemes": [],
+  "ressemblance_voix": {
+   "e01": 1.0,
+   "e02": 1.0,
+   "e03": 0.98,
+   "e04": 1.0,
+   "e05": 0.99,
+   "e06": 1.0,
+   "e07": 0.98,
+   "e08": 1.0,
+   "e09": 0.98,
+   "e10": 0.97,
+   "e11": 1.0,
+   "e12": 1.0,
+   "e13": 1.0,
+   "e14": 1.0
+  }
+ }
+}
