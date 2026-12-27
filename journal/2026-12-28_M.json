@@ -1,0 +1,37 @@
+{
+ "n": 2015,
+ "tranche": "M",
+ "date": "2026-12-28",
+ "titre": "Masculin ou féminin ? un / une, le / la",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 26.3,
+  "p10_db": 10.7,
+  "musique_extra_db": -15.0
+ },
+ "duree": 108.3,
+ "controle": {
+  "problemes": [],
+  "ressemblance_voix": {
+   "e01": 1.0,
+   "e02": 1.0,
+   "e03": 0.83,
+   "e04": 1.0,
+   "e05": 1.0,
+   "e06": 0.94,
+   "e07": 1.0,
+   "e08": 1.0,
+   "e09": 0.97,
+   "e10": 1.0,
+   "e11": 1.0,
+   "e12": 0.93,
+   "e13": 1.0,
+   "e14": 0.93,
+   "e15": 0.96,
+   "e16": 0.92,
+   "e17": 1.0,
+   "e18": 1.0
+  }
+ }
+}
