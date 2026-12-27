@@ -1,0 +1,35 @@
+{
+ "n": 2016,
+ "tranche": "M",
+ "date": "2026-12-29",
+ "titre": "Le pluriel des noms en -s",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 27.0,
+  "p10_db": 12.5,
+  "musique_extra_db": -15.0
+ },
+ "duree": 94.0,
+ "controle": {
+  "problemes": [],
+  "ressemblance_voix": {
+   "e01": 0.96,
+   "e02": 0.9,
+   "e03": 0.99,
+   "e04": 1.0,
+   "e05": 0.95,
+   "e06": 1.0,
+   "e07": 0.88,
+   "e08": 0.94,
+   "e09": 0.95,
+   "e10": 0.95,
+   "e11": 0.95,
+   "e12": 0.94,
+   "e13": 1.0,
+   "e14": 0.94,
+   "e15": 0.87,
+   "e16": 1.0
+  }
+ }
+}
