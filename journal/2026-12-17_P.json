@@ -3,15 +3,45 @@
  "tranche": "P",
  "date": "2026-12-17",
  "titre": "Les animaux de la forêt en hiver",
- "privacy": "private",
- "raisons": [
-  "essai : mis en privé volontairement"
- ],
+ "privacy": "public",
+ "raisons": [],
  "voix_musique": {
-  "mediane_db": 27.3,
-  "p10_db": 11.0,
+  "mediane_db": 26.9,
+  "p10_db": 10.6,
   "musique_extra_db": -15.0
  },
- "chant": null,
- "zapier": "{\"attempt\":\"01a28981-a2ca-44da-914e-5fc282695ba1\",\"id\":\"01a28981-a2ca-44da-914e-5fc282695ba1\",\"request_id\":\"01a28981-a2ca-44da-914e-5fc282695ba1\",\"status\":\"success\"}\n"
+ "duree": 104.4,
+ "controle": {
+  "problemes": [],
+  "ressemblance_voix": {
+   "e01": 0.95,
+   "e02": 0.99,
+   "e03": 0.93,
+   "e04": 0.95,
+   "e05": 0.95,
+   "e06": 0.97,
+   "e07": 1.0,
+   "e08": 1.0,
+   "e09": 0.93,
+   "e10": 0.92,
+   "e11": 0.95,
+   "e12": 1.0,
+   "e13": 1.0,
+   "e14": 0.93,
+   "e15": 1.0,
+   "e16": 1.0,
+   "e17": 1.0,
+   "e18": 1.0,
+   "e19": 1.0,
+   "e20": 1.0,
+   "e21": 1.0,
+   "e22": 1.0,
+   "e23": 1.0,
+   "e24": 0.98,
+   "e25": 1.0,
+   "e26": 1.0,
+   "e27": 0.92,
+   "e28": 1.0
+  }
+ }
 }
