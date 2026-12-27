@@ -1,0 +1,35 @@
+{
+ "n": 2019,
+ "tranche": "M",
+ "date": "2027-01-01",
+ "titre": "Le présent des verbes en -er avec nous, vous, ils, elles",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 26.1,
+  "p10_db": 10.7,
+  "musique_extra_db": -15.0
+ },
+ "duree": 106.8,
+ "controle": {
+  "problemes": [],
+  "ressemblance_voix": {
+   "e01": 0.97,
+   "e02": 1.0,
+   "e03": 0.94,
+   "e04": 0.96,
+   "e05": 0.86,
+   "e06": 0.96,
+   "e07": 1.0,
+   "e08": 0.99,
+   "e09": 1.0,
+   "e10": 1.0,
+   "e11": 1.0,
+   "e12": 0.97,
+   "e13": 0.88,
+   "e14": 1.0,
+   "e15": 0.96,
+   "e16": 1.0
+  }
+ }
+}
