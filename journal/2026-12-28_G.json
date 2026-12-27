@@ -3,33 +3,29 @@
  "tranche": "G",
  "date": "2026-12-28",
  "titre": "Le futur simple",
- "privacy": "private",
- "raisons": [
-  "contrôle : voix différente du texte en « e06 » (22%) : attendu « Tu chanteras. », entendu «  Jishouta. »"
- ],
+ "privacy": "public",
+ "raisons": [],
  "voix_musique": {
   "mediane_db": 26.8,
-  "p10_db": 11.3,
+  "p10_db": 12.0,
   "musique_extra_db": -15.0
  },
- "duree": 108.8,
+ "duree": 113.5,
  "controle": {
-  "problemes": [
-   "voix différente du texte en « e06 » (22%) : attendu « Tu chanteras. », entendu «  Jishouta. »"
-  ],
+  "problemes": [],
   "ressemblance_voix": {
    "e01": 1.0,
    "e02": 1.0,
    "e03": 1.0,
    "e04": 0.97,
    "e05": 1.0,
-   "e06": 0.22,
-   "e07": 1.0,
+   "e06": 1.0,
+   "e07": 0.94,
    "e08": 1.0,
-   "e09": 0.89,
-   "e10": 0.78,
+   "e09": 0.94,
+   "e10": 0.81,
    "e11": 0.95,
-   "e12": 0.99,
+   "e12": 0.96,
    "e13": 0.96,
    "e14": 1.0,
    "e15": 0.84,
