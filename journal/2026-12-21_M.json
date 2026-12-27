@@ -6,10 +6,37 @@
  "privacy": "public",
  "raisons": [],
  "voix_musique": {
-  "mediane_db": 26.7,
-  "p10_db": 13.5,
+  "mediane_db": 26.6,
+  "p10_db": 11.8,
   "musique_extra_db": -15.0
  },
- "chant": null,
- "zapier": "{\"attempt\":\"01a2979b-b6c3-c0fa-97a7-290edc7f445e\",\"id\":\"01a2979b-b6c3-c0fa-97a7-290edc7f445e\",\"request_id\":\"01a2979b-b6c3-c0fa-97a7-290edc7f445e\",\"status\":\"success\"}\n"
+ "duree": 120.7,
+ "controle": {
+  "problemes": [],
+  "ressemblance_voix": {
+   "e01": 1.0,
+   "e02": 1.0,
+   "e03": 1.0,
+   "e04": 0.94,
+   "e05": 1.0,
+   "e06": 1.0,
+   "e07": 0.88,
+   "e08": 1.0,
+   "e09": 1.0,
+   "e10": 1.0,
+   "e11": 0.87,
+   "e12": 1.0,
+   "e13": 1.0,
+   "e14": 0.98,
+   "e15": 1.0,
+   "e16": 0.91,
+   "e17": 0.92,
+   "e18": 1.0,
+   "e19": 1.0,
+   "e20": 0.93,
+   "e21": 1.0,
+   "e22": 1.0,
+   "e23": 1.0
+  }
+ }
 }
