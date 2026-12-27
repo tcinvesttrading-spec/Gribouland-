@@ -1,10 +1,7 @@
 name: Envoi YouTube
 on:
-  schedule:                          # 4 envois par jour, un seul à la fois (YouTube via Zapier : 5 par jour maximum)
-    - cron: "37 6 * * *"
-    - cron: "37 10 * * *"
-    - cron: "37 14 * * *"
-    - cron: "37 17 * * *"
+  schedule:                          # réveil toutes les 30 min ; envoi.py laisse partir 4 envois par jour, espacés d'au moins 3 h 24
+    - cron: "7,37 5-20 * * *"
   workflow_dispatch:
   push:
     branches:
@@ -23,6 +20,7 @@ jobs:
           ref: main
       - name: Envoi suivant
         env:
+          GRIBI_FORCE: ${{ github.event_name != 'schedule' && '1' || '' }}
           GRIBI_KEY: ${{ secrets.GRIBI_KEY || vars.GRIBI_KEY || secrets.gribi_key }}
         run: |
           gpg --batch --quiet --passphrase "$GRIBI_KEY" -d prive.tar.gz.gpg | tar xz
