@@ -66,6 +66,6 @@ jobs:
       - name: Déposer le résultat
         if: always()
         run: |
-          mkdir -p /tmp/r && cp anime.mp4 /tmp/r/ 2>/dev/null || cp lent.mp4 /tmp/r/ 2>/dev/null || true
+          mkdir -p /tmp/r; cp ~/ep_${{ matrix.lot.tranche }}/short.mp4 ~/ep_${{ matrix.lot.tranche }}/controle.json /tmp/r/ 2>/dev/null; cp anime.mp4 /tmp/r/ 2>/dev/null || cp lent.mp4 /tmp/r/ 2>/dev/null || true
           git config user.name gribouland-robot; git config user.email robot@gribouland.invalid
-          git checkout -q --orphan essai-video-${{ matrix.lot.tranche }}-${{ matrix.lot.date }} && git rm -rqf . >/dev/null 2>&1; rm -rf prive; cp /tmp/r/* . 2>/dev/null; echo "essai" > LISEZMOI.txt; git add LISEZMOI.txt *.mp4 2>/dev/null; git commit -qm "Résultat de l'essai" && git push -q -f origin essai-video-${{ matrix.lot.tranche }}-${{ matrix.lot.date }}
+          git checkout -q --orphan essai-video-${{ matrix.lot.tranche }}-${{ matrix.lot.date }} && git rm -rqf . >/dev/null 2>&1; rm -rf prive; cp /tmp/r/* . 2>/dev/null; echo "essai" > LISEZMOI.txt; git add LISEZMOI.txt *.mp4 *.json 2>/dev/null; git commit -qm "Résultat de l'essai" && git push -q -f origin essai-video-${{ matrix.lot.tranche }}-${{ matrix.lot.date }}

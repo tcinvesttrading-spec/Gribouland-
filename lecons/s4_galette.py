@@ -162,7 +162,7 @@ def m2024():
     L.dit("Un 5, un 0, un 5, un 0 : à tour de rôle !", sil=1.2)
     L.dit("À toi, maintenant !", titre("À toi !"))
     fois(L, 2, 5); fois(L, 4, 5); fois(L, 6, 5); fois(L, 8, 5)
-    quiz(L, "Dernière question. Une galette coûte 5 euros. Combien coûtent 3 galettes ?", txt("1 galette : 5 €", "3 galettes : [o|...] €"), "3 fois 5, 15. Les 3 galettes coûtent 15 euros. Bravo !", txt("1 galette : 5 €", "3 galettes : [v|15] €", "- 3 × 5 = 15"), att=7)
+    quiz(L, "Dernière question. Une galette coûte 5 euros. Combien coûtent 3 galettes ?", txt("1 galette : 5 €", "3 galettes : [o|...] €"), "3 fois 5, 15. Les 3 galettes coûtent 15 euros. Bravo !", txt("1 galette : 5 €", "3 galettes : [v|15] €", "- 3 × 5 = 15"), att=7)
     L.dit(BRAVO, titre("Bravo !", *I("gribi_content"))); return L
 def m2025():
     L = Lecon("M", "La table de 10, la plus facile de toutes : on compte les dizaines, on récite ensemble, on découvre l'astuce du zéro, puis on s'entraîne.", ["table de 10", "tables de multiplication", "maths CE1", "dizaines"])
@@ -190,7 +190,7 @@ def m2026():
     L.dit("L'astuce : quand le même nombre se répète, je multiplie.", txt("5 + 5 + 5 = 15", "[j|3 × 5] = 15"), sil=1.2); L.short_fin()
     L.dit("À toi, maintenant !", titre("À toi !"))
     quiz(L, "Le boulanger prépare 4 boîtes de 10 chocolats. Combien de chocolats ?", img(I(*["boite_10"] * 4), par=2), "10 se répète 4 fois. 4 fois 10, 40. Il y a 40 chocolats. Bravo !", img(I(*["boite_10"] * 4), par=2, leg="4 × 10 = [v|40]"), att=8)
-    quiz(L, "Une galette coûte 5 euros. Papa achète 2 galettes. Combien paie-t-il ?", txt("1 galette : 5 €", "2 galettes : [o|...] €"), "2 fois 5, 10. Papa paie 10 euros. Bravo !", txt("1 galette : 5 €", "2 galettes : [v|10] €", "- 2 × 5 = 10"), att=8)
+    quiz(L, "Une galette coûte 5 euros. Papa achète 2 galettes. Combien paie-t-il ?", txt("1 galette : 5 €", "2 galettes : [o|...] €"), "2 fois 5, 10. Papa paie 10 euros. Bravo !", txt("1 galette : 5 €", "2 galettes : [v|10] €", "- 2 × 5 = 10"), att=8)
     quiz(L, "Attention, un piège ! Il y a 6 croissants. On en vend 2. Combien en reste-t-il ?", txt("6 croissants", "On en vend 2.", "Il en reste [o|...]."), "Ici, rien ne se répète. On enlève ! 6 moins 2, 4. Il en reste 4. Bravo !", txt("6 croissants", "On en vend 2.", "Il en reste [v|4].", "- 6 − 2 = 4"), att=8)
     quiz(L, "Dernier problème. 2 enfants partagent 10 biscuits. Combien pour chacun ?", grand("biscuits_10"), "La moitié de 10, c'est 5. Chacun a 5 biscuits. Bravo !", grand("assiettes_5", "la moitié de 10 : [v|5]"), att=8)
     L.dit(BRAVO, titre("Bravo !", *I("gribi_content"))); return L
@@ -249,7 +249,8 @@ def g3023():
     L.dit("Troisième cas : je compare avec 1, la galette entière.", grand("fr_4_4", "= [j|1]"), sil=1.0)
     L.dit("Trois quarts : le haut est plus petit que le bas. C'est plus petit que 1.", grand("un_3_4"), sil=1.2)
     L.dit("Cinq quarts : le haut est plus grand que le bas. C'est plus grand que 1.", grand("un_5_4"), sil=1.2)
-    L.dit("On retient. Même dénominateur : le plus grand numérateur gagne. Même numérateur : le plus petit dénominateur gagne.", cols(["même bas :", "le plus [j|grand]", "haut gagne"], ["même haut :", "le plus [j|petit]", "bas gagne"], t="Je retiens"), sil=1.6)
+    L.dit("On retient. Même dénominateur : le plus grand numérateur gagne.", cols(["même bas :", "le plus [j|grand]", "haut gagne"], ["même haut :", "le plus [j|petit]", "bas gagne"], t="Je retiens"), sil=1.0)
+    L.dit("Même numérateur : le plus petit dénominateur gagne.", sil=1.8)
     L.dit("À toi, maintenant !", titre("À toi !"))
     quiz(L, "Quelle est la plus grande fraction : trois huitièmes, ou cinq huitièmes ?", grand("cmpq_3_8_5_8"), "Le dénominateur est le même, et 5 est plus grand que 3. C'est cinq huitièmes. Bravo !", grand("cmp_3_8_5_8"), att=7)
     quiz(L, "Quelle est la plus grande fraction : un tiers, ou un sixième ?", grand("cmpq_1_3_1_6"), "C'est un tiers ! Quand je coupe en 3, les parts sont plus grandes que quand je coupe en 6. Bravo !", grand("cmp_1_3_1_6"), att=7)
@@ -299,18 +300,18 @@ def g3025():
 def g3026():
     L = Lecon("G", "Des problèmes à la boulangerie avec des euros et des centimes : le prix total, la monnaie rendue, le partage.\nAvec l'astuce pour rendre la monnaie de tête.", ["problèmes CM1", "monnaie", "euros et centimes", "maths CM2"])
     L.dit("Bonjour les amis ! Aujourd'hui, on résout des problèmes à la boulangerie.", titre("À la boulangerie", *I("g_baguette", "g_croissant")))
-    L.dit("À savoir : dans 1 euro, il y a 100 centimes.", txt("# 1 € = [j|100 centimes]"), sil=1.0)
-    L.dit("1 euro 20, ça s'écrit avec une virgule : 1 euro, virgule, 20 centimes.", txt("# 1,20 €", "1 euro et 20 centimes"), sil=1.2)
-    L.dit("Premier problème. Une baguette coûte 1 euro 20. J'en achète 2. Combien je paie ?", txt("1 baguette : 1,20 €", "2 baguettes : [o|......]"), sil=1.8)
-    L.dit("1 euro 20, plus 1 euro 20, ça fait 2 euros 40.", txt("1 baguette : 1,20 €", "2 baguettes : [v|2,40 €]"), sil=1.4); L.short_debut()
-    L.dit("Je donne 5 euros au boulanger. J'ai acheté pour 2 euros 40. Combien me rend-il ?", txt("je donne : 5 €", "je dois : 2,40 €"), sil=1.4)
-    A = ["de 2,40 € à 3 € : [j|0,60 €]", "de 3 € à 5 € : [j|2 €]"]
+    L.dit("À savoir : dans 1 euro, il y a 100 centimes.", txt("# 1 € = [j|100 centimes]"), sil=1.0)
+    L.dit("1 euro 20, ça s'écrit avec une virgule : 1 euro, virgule, 20 centimes.", txt("# 1,20 €", "1 euro et 20 centimes"), sil=1.2)
+    L.dit("Premier problème. Une baguette coûte 1 euro 20. J'en achète 2. Combien je paie ?", txt("1 baguette : 1,20 €", "2 baguettes : [o|......]"), sil=1.8)
+    L.dit("1 euro 20, plus 1 euro 20, ça fait 2 euros 40.", txt("1 baguette : 1,20 €", "2 baguettes : [v|2,40 €]"), sil=1.4); L.short_debut()
+    L.dit("Je donne 5 euros au boulanger. J'ai acheté pour 2 euros 40. Combien me rend-il ?", txt("je donne : 5 €", "je dois : 2,40 €"), sil=1.4)
+    A = ["de 2,40 € à 3 € : [j|0,60 €]", "de 3 € à 5 € : [j|2 €]"]
     L.dit("L'astuce : je complète. De 2 euros 40 à 3 euros, il manque 60 centimes.", txt(*A, n=1), sil=1.0)
     L.dit("De 3 euros à 5 euros, il manque 2 euros.", txt(*A, n=2), sil=1.0)
-    L.dit("2 euros, plus 60 centimes : il me rend 2 euros 60.", txt("il me rend : [v|2,60 €]"), sil=1.4); L.short_fin()
+    L.dit("2 euros, plus 60 centimes : il me rend 2 euros 60.", txt("il me rend : [v|2,60 €]"), sil=1.4); L.short_fin()
     L.dit("À toi, maintenant !", titre("À toi !"))
-    quiz(L, "Un croissant coûte 1 euro 10. Combien coûtent 3 croissants ?", txt("1 croissant : 1,10 €", "3 croissants : [o|......]"), "3 fois 1 euro, 3 euros. 3 fois 10 centimes, 30 centimes. Ça fait 3 euros 30. Bravo !", txt("1 croissant : 1,10 €", "3 croissants : [v|3,30 €]"), att=9)
-    quiz(L, "Une galette coûte 12 euros. 4 amis partagent le prix. Combien paie chacun ?", txt("12 € pour 4 amis", "Chacun paie [o|...] €."), "12 divisé par 4, 3. Chacun paie 3 euros. Bravo !", txt("12 € pour 4 amis", "Chacun paie [v|3] €.", "- 12 ÷ 4 = 3"), att=9)
+    quiz(L, "Un croissant coûte 1 euro 10. Combien coûtent 3 croissants ?", txt("1 croissant : 1,10 €", "3 croissants : [o|......]"), "3 fois 1 euro, 3 euros. 3 fois 10 centimes, 30 centimes. Ça fait 3 euros 30. Bravo !", txt("1 croissant : 1,10 €", "3 croissants : [v|3,30 €]"), att=9)
+    quiz(L, "Une galette coûte 12 euros. 4 amis partagent le prix. Combien paie chacun ?", txt("12 € pour 4 amis", "Chacun paie [o|...] €."), "12 divisé par 4, 3. Chacun paie 3 euros. Bravo !", txt("12 € pour 4 amis", "Chacun paie [v|3] €.", "- 12 ÷ 4 = 3"), att=9)
     quiz(L, "Dernier problème. Une galette a 8 parts. On en mange 5. Quelle fraction de la galette reste-t-il ?", img(I("disc_8_8")), "8 moins 5, il reste 3 parts sur 8. C'est trois huitièmes. Bravo !", grand("fr_3_8"), att=9)
     L.dit("On retient : je lis bien, je cherche le calcul, et je vérifie ma réponse.", txt("Je lis bien.", "Je cherche le calcul.", "Je vérifie ma réponse."), sil=1.4)
     L.dit(BRAVO, titre("Bravo !", *I("gribi_content"))); return L
@@ -336,7 +337,7 @@ def g3028():
     quiz(L, "Question deux. Quelle est la plus grande fraction : deux septièmes, ou cinq septièmes ?", grand("cmpq_2_7_5_7"), "Le dénominateur est le même, et 5 est plus grand que 2. C'est cinq septièmes. Bravo !", grand("cmp_2_7_5_7"), att=7); L.short_fin()
     quiz(L, "Question trois. Comment s'écrit 3 dixièmes, avec une virgule ?", grand("eqq_3_10"), "3 dixièmes, c'est 0 virgule 3. Bravo !", grand("eq_3_10"), att=7)
     quiz(L, "Question quatre. Calcule 1 virgule 4, plus 2 virgule 5.", grand("pose_14_plus_25_0"), "4 plus 5, 9. 1 plus 2, 3. Le résultat est 3 virgule 9. Bravo !", grand("pose_14_plus_25_2"), att=9)
-    quiz(L, "Dernière question. Une baguette coûte 1 euro 20. Je donne 2 euros. Combien me rend-on ?", txt("je donne : 2 €", "je dois : 1,20 €", "on me rend : [o|......]"), "De 1 euro 20 à 2 euros, il manque 80 centimes. On me rend 80 centimes. Bravo !", txt("je donne : 2 €", "je dois : 1,20 €", "on me rend : [v|0,80 €]"), att=9)
+    quiz(L, "Dernière question. Une baguette coûte 1 euro 20. Je donne 2 euros. Combien me rend-on ?", txt("je donne : 2 €", "je dois : 1,20 €", "on me rend : [o|......]"), "De 1 euro 20 à 2 euros, il manque 80 centimes. On me rend 80 centimes. Bravo !", txt("je donne : 2 €", "je dois : 1,20 €", "on me rend : [v|0,80 €]"), att=9)
     L.dit("Combien as-tu de bonnes réponses ? Bravo ! À bientôt, les amis !", titre("Bravo !", "etoile", "etoile", "etoile")); return L
 
 # titre YouTube, puis titre du Short (None = titre du programme)

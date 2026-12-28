@@ -91,26 +91,24 @@ im, c = page()
 for k, (s, e) in enumerate(((-90, 20), (20, 60), (60, 200), (200, 270))): secteur(c, 256, 256, 236, math.radians(s), math.radians(e)); c.set_source_rgba(*(JA if k == 1 else (1, 1, 1, .16))); c.fill_preserve(); c.set_source_rgb(*CL); c.set_line_width(7); c.stroke()
 fini(im, "inegal")
 def compare(a, b, d, e, s, n):
-    im, c = page(1100, 620); disque(c, 250, 220, 200, a, b); disque(c, 850, 220, 200, d, e); frac(c, a, b, 250, 530, 84, JA); frac(c, d, e, 850, 530, 84, JA); ecrit(c, s, 550, 225, 210, VE if s != "?" else (1, .71, .3)); fini(im, n)
+    im, c = page(1010, 740); disque(c, 215, 215, 200, a, b); disque(c, 795, 215, 200, d, e); frac(c, a, b, 215, 585, 118, JA); frac(c, d, e, 795, 585, 118, JA); ecrit(c, s, 505, 220, 200, VE if s != "?" else (1, .71, .3)); fini(im, n)
 for a, b, d, e in ((2, 5, 4, 5), (1, 2, 1, 4), (3, 8, 5, 8), (1, 3, 1, 6), (2, 7, 5, 7)):
     compare(a, b, d, e, "<" if a / b < d / e else ">", f"cmp_{a}_{b}_{d}_{e}"); compare(a, b, d, e, "?", f"cmpq_{a}_{b}_{d}_{e}")
-for a, b in ((3, 4), (4, 4), (5, 4), (7, 4)):
+for a, b in ((3, 4), (5, 4), (7, 4)):
     for q in ("", "q"):
-        im, c = page(1100, 440); n = (a + b - 1) // b; r = 140 if n > 1 else 190
-        for i in range(n): disque(c, 160 + i * 300 if n > 1 else 230, 220, r, min(b, a - i * b), b)
-        x = 810 if n > 1 else 600; frac(c, a, b, x - 80, 220, 130, JA); s = "<" if a < b else "=" if a == b else ">"; ecrit(c, "?" if q else s, x + 80, 220, 150, (1, .71, .3) if q else VE); ecrit(c, "1", x + 210, 220, 150); fini(im, f"un{q}_{a}_{b}")
+        im, c = page(1010, 740); n = (a + b - 1) // b
+        for i in range(n): disque(c, 505 + (i - (n - 1) / 2) * 430, 205, 195, min(b, a - i * b), b)
+        frac(c, a, b, 300, 580, 130, JA); ecrit(c, "?" if q else "<" if a < b else ">", 505, 580, 180, (1, .71, .3) if q else VE); ecrit(c, "1", 710, 580, 190); fini(im, f"un{q}_{a}_{b}")
 # ---------- dixièmes ----------
 def bande(c, x, y, w, h, k):
     for i in range(10): c.rectangle(x + i * w / 10, y, w / 10, h); c.set_source_rgba(*(JA if i < k else (1, 1, 1, .16))); c.fill_preserve(); c.set_source_rgb(*CL); c.set_line_width(6); c.stroke()
 def dec(a): return f"{a // 10},{a % 10}"
-im, c = page(1100, 240); bande(c, 20, 30, 1060, 180, 1); fini(im, "bande_1")
-im, c = page(1100, 240); c.rectangle(20, 30, 1060, 180); c.set_source_rgba(1, 1, 1, .16); c.fill_preserve(); c.set_source_rgb(*CL); c.set_line_width(6); c.stroke(); fini(im, "bande_0")
-for a in (1, 3, 5, 7, 13, 24):
-    n = (a + 9) // 10; H = 130 * n + 250; im, c = page(1100, H)
-    for i in range(n): bande(c, 20, 12 + i * 130, 1060, 108, min(10, a - 10 * i))
-    y = 130 * n + 130
-    if a == 5: frac(c, 1, 2, 200, y, 96, JA); ecrit(c, "=", 340, y, 110); frac(c, 5, 10, 500, y, 96, JA); ecrit(c, "=", 660, y, 110); ecrit(c, "0,5", 840, y, 150, VE)
-    else: frac(c, a, 10, 320, y, 100, JA); ecrit(c, "=", 500, y, 110); ecrit(c, dec(a), 720, y, 150, VE)
+im, c = page(1100, 320); bande(c, 20, 20, 1060, 280, 1); fini(im, "bande_1")
+for a in (1, 3, 5, 13, 24):
+    n = (a + 9) // 10; bh = {1: 190, 2: 140, 3: 110}[n]; y = n * (bh + 22) + 185; im, c = page(1100, y + 180)
+    for i in range(n): bande(c, 20, 12 + i * (bh + 22), 1060, bh, min(10, a - 10 * i))
+    if a == 5: frac(c, 1, 2, 130, y, 125, JA); ecrit(c, "=", 290, y, 130); frac(c, 5, 10, 470, y, 125, JA); ecrit(c, "=", 660, y, 130); ecrit(c, "0,5", 890, y, 200, VE)
+    else: frac(c, a, 10, 270, y, 140, JA); ecrit(c, "=", 500, y, 150); ecrit(c, dec(a), 790, y, 220, VE)
     fini(im, f"dec_{a}")
 def eq(c, a, b, t, x, y, z=130, col=VE): frac(c, a, b, x, y, z * .8, JA); k = .3 if b == 100 else 0; ecrit(c, "=", x + z * (1.15 + k), y, z); ecrit(c, t, x + z * (1.75 + k), y, z * 1.15, col, "g")
 def carre(k, L, n, c5=False):
@@ -153,7 +151,7 @@ if len(sys.argv) > 1:
         return cairo.ImageSurface.create_from_png(io.BytesIO(cairosvg.svg2png(svg.encode(), output_width=z, output_height=z)))
     def pose_em(c, im, x, y, z): c.save(); c.translate(x, y); c.scale(z / im.get_width(), z / im.get_width()); c.set_source_surface(im, 0, 0); c.get_source().set_filter(cairo.FILTER_BEST); c.paint(); c.restore()
     for n, k in dict(pomme="red-apple", fraise="strawberry", cerise="cherries", banane="banana", citron="lemon", grenouille="frog", sapin="evergreen-tree", croissant="croissant", biscuit="cookie", baguette="baguette-bread", crayon="crayon", fusee="rocket", main="raised-hand-light", chocolat="chocolate-bar", etoile="glowing-star").items(): em(k).write_to_png(f"{O}/g_{n}.png")
-    ck = em("cookie"); im, c = page(); c.rectangle(0, 0, 256, 512); c.clip(); pose_em(c, ck, 0, 0, 512); fini(im, "biscuit_moitie")
+    ck = em("cookie"); im, c = page(); c.rectangle(128, 0, 256, 512); c.clip(); pose_em(c, ck, 128, 0, 512); fini(im, "biscuit_moitie")
     fu = em("rocket")
     for k in range(0, 11): im, c = page(); ecrit(c, str(k), 150, 256, 300 if k < 10 else 240, COU[k % 5]); pose_em(c, fu, 290, 140, 215); fini(im, f"rebours_{k}")
     cr = em("croissant", 256)
