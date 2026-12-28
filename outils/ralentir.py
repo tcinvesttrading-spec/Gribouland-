@@ -3,7 +3,7 @@
 - voix 22 % plus lente (timbre conservé) et vraies pauses entre les groupes de mots ;
 - image recalée sur la nouvelle voix : la bouche suit, les sauts gardent leur vitesse ;
 - musique de fond remise en boucle à sa vitesse normale.
-Usage : ralentir.py entree.mp4 sortie.mp4 [--max SECONDES]"""
+Usage : ralentir.py entree.mp4 sortie.mp4 [--max SECONDES] [--carte carte.json]"""
 import sys, os, json, glob, subprocess, tempfile, shutil
 import numpy as np, cv2, scipy.io.wavfile as W, scipy.signal as S
 VIT = 1.22
@@ -63,7 +63,7 @@ def boucle(mu, L):
     u2 = u[:-c].copy(); u2[:c] = u[:c] * np.sqrt(f) + u[-c:] * np.sqrt(1 - f)
     return np.tile(u2, L // len(u2) + 2)[:L], None
 
-def main(src, dst, maxi=None):
+def main(src, dst, maxi=None, carte=None):
     d = tempfile.mkdtemp()
     cap = cv2.VideoCapture(src); FPS = cap.get(cv2.CAP_PROP_FPS); w, h = int(cap.get(3)), int(cap.get(4))
     # zone de Gribi (mouvement lissé) ; tableau et sous-titres sont repris tels quels
@@ -92,6 +92,7 @@ def main(src, dst, maxi=None):
         q = np.minimum(N - 1, ((np.arange(i0, i1) + .5) * dt * FPS).astype(int)); wg = 1 / (.12 + ag[q]) ** 2
         wg = np.convolve(np.pad(wg, 4, "edge"), np.ones(9) / 9, "valid"); D[i0:i1] = base + reste * wg / wg.sum()
     T = np.concatenate([[0], np.cumsum(D)]); ts = np.arange(n + 1) * dt; M = lambda t: float(np.interp(t, ts, T)); DUR = float(T[-1])
+    if carte: json.dump({"src": [round(float(x), 2) for x in ts[::5]] + [round(fin, 3)], "out": [round(float(x), 3) for x in T[::5]] + [round(DUR, 3)], "duree": round(DUR, 3), "voix": seg}, open(carte, "w"))
     # --- son
     L = int(DUR * SR) + SR; out = np.zeros(L)
     for i, (a, b) in enumerate(seg):
@@ -136,4 +137,4 @@ def main(src, dst, maxi=None):
 
 if __name__ == "__main__":
     a = sys.argv[1:]; mx = float(a[a.index("--max") + 1]) if "--max" in a else None
-    main(a[0], a[1], mx)
+    main(a[0], a[1], mx, a[a.index("--carte") + 1] if "--carte" in a else None)

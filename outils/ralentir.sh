@@ -12,7 +12,13 @@ for F in video_HD short; do
   if [ "$F" = short ]; then MAX="--max 88"; else MAX=""; fi
   # version refaite à la main (branche « remplace ») : elle prend la place, sinon on ralentit
   if [ "$F" = video_HD ] && curl -sfL -o lent.mp4 "https://raw.githubusercontent.com/$GH_REPO/remplace/$N.mp4" && ffprobe -v error lent.mp4; then echo "$N : version refaite"
-  else python3 "$ICI/ralentir.py" "$F.mp4" lent.mp4 $MAX; fi
+  else
+    python3 "$ICI/ralentir.py" "$F.mp4" lent.mp4 $MAX --carte carte.json
+    # leçon que le robot vient de fabriquer : on pose le tableau animé ; au moindre doute, l'ancien tableau reste
+    if [ "$F" = video_HD ] && [ -n "$EPDIR" ] && [ -f "$EPDIR/script.json" ] && [ -f "$EPDIR/timing.json" ] && [ "$(jq -r .n "$EPDIR/script.json")" = "$N" ]; then
+      if python3 "$ICI/tableau.py" lent.mp4 carte.json "$EPDIR/script.json" "$EPDIR/timing.json" anime.mp4 && [ -s anime.mp4 ]; then mv anime.mp4 lent.mp4; echo "$N : tableau animé posé"; else echo "$N : ancien tableau gardé"; fi
+    fi
+  fi
   cp "$F.mp4" "${F}_avant.mp4"; gh release upload "$TAG" "${F}_avant.mp4" --clobber
   mv lent.mp4 "$F.mp4"; B=$(sha256sum "$F.mp4" | cut -d' ' -f1)
   jq --arg f "$F" --arg b "$B" '.[$f]=$b' rythme.json > r2.json && mv r2.json rythme.json
