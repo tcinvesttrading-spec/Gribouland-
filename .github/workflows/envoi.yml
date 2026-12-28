@@ -1,7 +1,10 @@
 name: Envoi YouTube
 on:
-  schedule:                          # réveil toutes les 30 min ; envoi.py laisse partir 4 envois par jour, espacés d'au moins 3 h 24
-    - cron: "7,37 5-20 * * *"
+  schedule:                          # l'horloge de GitHub saute souvent des réveils : un seul par jour suffit, Zapier attend l'heure de chaque vidéo
+    - cron: "17 4-16 * * *"
+  workflow_run:                      # et à la fin de la fabrication de la nuit, qui passe tous les jours
+    workflows: ["Episodes Gribouland"]
+    types: [completed]
   workflow_dispatch:
   push:
     branches:
@@ -20,7 +23,6 @@ jobs:
           ref: main
       - name: Envoi suivant
         env:
-          GRIBI_FORCE: ${{ github.event_name != 'schedule' && '1' || '' }}
           GRIBI_KEY: ${{ secrets.GRIBI_KEY || vars.GRIBI_KEY || secrets.gribi_key }}
         run: |
           gpg --batch --quiet --passphrase "$GRIBI_KEY" -d prive.tar.gz.gpg | tar xz
