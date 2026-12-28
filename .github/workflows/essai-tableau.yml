@@ -1,0 +1,53 @@
+name: Essai tableau animé (ne publie rien)
+on:
+  push:
+    branches:
+      - essai
+permissions:
+  contents: write
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      HF_HUB_DISABLE_XET: "1"
+      GRIBI_PRIVE: "1"
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Ouvrir le coffre
+        env:
+          GRIBI_KEY: ${{ secrets.GRIBI_KEY || vars.GRIBI_KEY || secrets.gribi_key }}
+        run: |
+          gpg --batch --quiet --passphrase "$GRIBI_KEY" -d prive.tar.gz.gpg | tar xz
+          test -f prive/moteur/episode.sh
+      - name: Outils
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fluidsynth fluid-soundfont-gm fonts-montserrat libcairo2-dev pkg-config jq >/dev/null
+          pip install -q bpy==5.3.1 edge-tts mido scipy numpy pillow pycairo opencv-python-headless "audio-separator[cpu]" audioread huggingface_hub faster-whisper
+          pip install -q --prefer-binary llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+      - name: Fabriquer la leçon (publication coupée)
+        run: |
+          mkdir -p /tmp/coupe && printf '#!/bin/sh\necho "publication coupee"; exit 1\n' > /tmp/coupe/gh && chmod +x /tmp/coupe/gh
+          PATH=/tmp/coupe:$PATH bash prive/moteur/episode.sh $(jq -r .tranche essai.json) $(jq -r .date essai.json) > /tmp/ep.log 2>&1 || true
+          D=~/ep_$(jq -r .tranche essai.json); ls -la $D | awk '{print $5, $9}' | grep -E 'json|mp4' || true
+          test -s $D/video_HD.mp4 && test -s $D/script.json && test -s $D/timing.json
+      - name: Rythme lent et tableau animé
+        run: |
+          D=~/ep_$(jq -r .tranche essai.json)
+          python3 -c "import json;t=json.load(open('$D/timing.json'));m=t.get('marks');print('minutage :',{k:type(v).__name__ for k,v in t.items()}, type(m).__name__, [type(x).__name__ for x in list(m.values())[:2]] if isinstance(m,dict) else '')"
+          python3 outils/ralentir.py $D/video_HD.mp4 lent.mp4 --carte carte.json
+          python3 outils/tableau.py lent.mp4 carte.json $D/script.json $D/timing.json anime.mp4
+      - name: Déposer le résultat
+        if: always()
+        run: |
+          mkdir -p /tmp/r && cp anime.mp4 /tmp/r/ 2>/dev/null || cp lent.mp4 /tmp/r/ 2>/dev/null || true
+          git config user.name gribouland-robot; git config user.email robot@gribouland.invalid
+          git checkout -q --orphan essai-video && git rm -rqf . >/dev/null 2>&1; rm -rf prive; cp /tmp/r/* . 2>/dev/null; echo "essai" > LISEZMOI.txt; git add LISEZMOI.txt *.mp4 2>/dev/null; git commit -qm "Résultat de l'essai" && git push -q -f origin essai-video
