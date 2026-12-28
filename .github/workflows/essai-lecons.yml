@@ -1,0 +1,41 @@
+name: Essai des leçons (tableaux et voix, ne publie rien)
+on:
+  push:
+    branches:
+      - essai
+permissions:
+  contents: write
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        lot: [{t: P, n: "1022 1023 1024 1025 1026 1027 1028"}, {t: M, n: "2022 2023 2024 2025 2026 2027 2028"}, {t: G, n: "3022 3023 3024 3025 3026 3027 3028"}]
+    env:
+      HF_HUB_DISABLE_XET: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Ouvrir le coffre
+        env:
+          GRIBI_KEY: ${{ secrets.GRIBI_KEY || vars.GRIBI_KEY || secrets.gribi_key }}
+        run: |
+          gpg --batch --quiet --passphrase "$GRIBI_KEY" -d prive.tar.gz.gpg | tar xz
+          test -f prive/moteur/episode.sh
+      - name: Outils
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fluidsynth fluid-soundfont-gm fonts-montserrat libcairo2-dev pkg-config jq >/dev/null
+          pip install -q edge-tts mido scipy numpy pillow pycairo opencv-python-headless audioread huggingface_hub faster-whisper
+      - name: Leçons en clair
+        run: python3 lecons/installe.py prive
+      - name: Essai
+        run: python3 outils/essai_lecons.py prive /tmp/r ${{ matrix.lot.n }}
+      - name: Déposer le résultat
+        if: always()
+        run: |
+          mkdir -p /tmp/r; git config user.name gribouland-robot; git config user.email robot@gribouland.invalid
+          git checkout -q --orphan essai-planches-${{ matrix.lot.t }} && git rm -rqf . >/dev/null 2>&1; rm -rf prive lecons outils; cp /tmp/r/* . 2>/dev/null; echo essai > LISEZMOI.txt; git add LISEZMOI.txt *.jpg rapport.json 2>/dev/null; git commit -qm "Planches de l'essai" && git push -q -f origin essai-planches-${{ matrix.lot.t }}

@@ -2,7 +2,7 @@ name: Essai tableau animé (ne publie rien)
 on:
   push:
     branches:
-      - essai
+      - essai-complet
 permissions:
   contents: write
 jobs:
@@ -37,6 +37,8 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fluidsynth fluid-soundfont-gm fonts-montserrat libcairo2-dev pkg-config jq >/dev/null
           pip install -q bpy==5.3.1 edge-tts mido scipy numpy pillow pycairo opencv-python-headless "audio-separator[cpu]" audioread huggingface_hub faster-whisper
           pip install -q --prefer-binary llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+      - name: Leçons en clair
+        run: python3 -c 'import PIL' 2>/dev/null || pip install -q pillow; python3 lecons/installe.py prive
       - name: Leçon déjà fabriquée ?
         id: memo
         uses: actions/cache@v4

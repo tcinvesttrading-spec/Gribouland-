@@ -4,9 +4,10 @@ Lit la leçon du robot (script.json : segs, etapes) et son minutage (timing.json
 Au moindre doute il s'arrête (code 3) et la vidéo garde l'ancien tableau.
 Usage : tableau.py lent.mp4 carte.json script.json timing.json sortie.mp4 [--page DOSSIER]"""
 import sys, os, re, json, html, shutil, subprocess, tempfile, unicodedata
-from PIL import ImageFont
+from PIL import ImageFont, Image
 ICI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tableau")
 DESSINS = json.load(open(os.path.join(ICI, "dessins.json")))
+LEC = os.path.join(os.path.dirname(os.path.dirname(ICI)), "lecons", "images")      # dessins propres aux leçons (galette, fractions…), en PNG
 W, H = 1200, 782; VERSION = "0.10.80"
 COUL = {"j": "#ffd92e", "r": "#ff9fd0", "v": "#7ff08f", "b": "#8fd3ff", "o": "#ffb54d", "g": "#cfe6d8", "p": "#d9b0ff"}
 def stop(m): print("tableau animé non posé :", m); sys.exit(3)
@@ -178,12 +179,18 @@ def bloc(P, L, maxw, maxh, base, quand, ecart=.32, vus=()):
             h, t2 = ligne_html(P, x, sz * k, t, w=w, fixe=fx); o += h; t = t if fx else t2
         o += "</div>"
     return o
-def images(P, d, n, w, t, fixe=False):
+def fich(d): return f"img/{d}.png" if d.startswith("l-") else f"img/{d}.svg"
+def images(P, d, n, w, t, fixe=False, h=None):
+    """n fois le dessin d ; h donné : cadre w × h, le dessin garde ses proportions"""
+    if h:
+        a, b = Image.open(os.path.join(LEC, d[2:] + ".png")).size if d.startswith("l-") else (1, 1); f = min(w / a, h / b); i = P.id()
+        if not fixe: P.pop(i, t, .45)
+        return f'<img id="{i}" class="im" src="{fich(d)}" width="{a * f:.0f}" height="{b * f:.0f}" alt="">'
     o = ""; w2 = w if n == 1 else w * .88
     for k in range(n):
         i = P.id()
         if not fixe: P.pop(i, t + k * .13, .45)
-        o += f'<img id="{i}" class="im" src="img/{d}.svg" width="{w2:.0f}" height="{w2:.0f}" alt="">'
+        o += f'<img id="{i}" class="im" src="{fich(d)}" style="object-fit:contain" width="{w2:.0f}" height="{w2:.0f}" alt="">'
     return f'<div class="ims" style="height:{w:.0f}px">{o}</div>'
 G = [7]
 def alea(): G[0] = G[0] * 16807 % 2147483647; return G[0] / 2147483647
@@ -213,8 +220,14 @@ def obj_connu(o):
     if o == "etoile": return "glowing-star"
     m = re.fullmatch(r"boule:(\w+)", o or "")
     if m: return f"boule-{m.group(1)}" if os.path.exists(os.path.join(ICI, "img", f"boule-{m.group(1)}.svg")) else None
-    m = re.fullmatch(r"img:(\w+)", o or ""); k = m and lemme(m.group(1).replace("_", " ")); return DESSINS[k] if k else {"nounours": "teddy-bear"}.get(m and m.group(1))
+    m = re.fullmatch(r"img:(\w+)", o or "")
+    if m and os.path.exists(os.path.join(LEC, m.group(1) + ".png")): return "l-" + m.group(1)
+    k = m and lemme(m.group(1).replace("_", " ")); return DESSINS[k] if k else {"nounours": "teddy-bear"}.get(m and m.group(1))
 
+def famille(o):
+    """même dessin à une étape différente : question -> réponse, calcul posé qui avance"""
+    for a, b in ((r"^img:", ""), (r"^(cmp|un|eq)q_", r"\1_"), (r"^(pose_.*|cent_25)_\d$", r"\1"), (r"^disc_\d+_(\d+)$", r"disc_\1"), (r"^(f_\d+_\d+)_(bas|haut)$", r"\1")): o = re.sub(a, b, o)
+    return o
 def dessine(P, sc, T, ordre, prec):
     """contenu d'une scène, ou None si ce type de tableau reste à l'ancienne"""
     b, k, seg = sc["tab"], sc["tab"]["k"], sc["et"][0][0]; t0 = T.debut(seg); tot = sc["a"] + .1; sc["dess"] = set(); vus = set(map(squelette, prec["tab"]["l"])) if prec and prec["ok"] and prec["tab"]["k"] == "txt" == k and sc.get("suite") else set(); q = b.get("q"); hq = 0
@@ -226,7 +239,7 @@ def dessine(P, sc, T, ordre, prec):
         o = '<div class="centre">'
         if bravo: o += images(P, ims[0], 1, 190, t0 + .2)
         o += bloc(P, ["# [j|" + b["t"] + "]" if (bravo or len(b["t"]) < 12) else "# " + b["t"]], W - 110, 400, 100, [tot])
-        if ims and not bravo: o += '<div class="rang">' + "".join(images(P, x, 1, 190, t0 + .7 + i * .2) for i, x in enumerate(ims[:4])) + "</div>"
+        if ims and not bravo: o += '<div class="rang">' + "".join(images(P, x, 1, 330 if x.startswith("l-") and len(ims) < 3 else 190, t0 + .7 + i * .2, h=230 if x.startswith("l-") and len(ims) < 3 else None) for i, x in enumerate(ims[:4])) + "</div>"
         return (confettis(P, t0 + .3) if bravo else "") + o + "</div>"
     if k == "txt":
         L = list(b["l"]); quand = []; pos = -1
@@ -302,15 +315,19 @@ def dessine(P, sc, T, ordre, prec):
     elif k == "img":
         its = [obj_connu(x) for x in b["it"]]; ici = b.get("ici"); leg = b.get("leg")
         if not all(its) or "n" in b or b.get("num") or len(its) > 8: return None
-        if q: hq = 130
-        par = min(b.get("par") or 5, 4 if len(its) in (4, 7, 8) else 5); rg = [list(range(i, min(i + par, len(its)))) for i in range(0, len(its), par)]
-        lw = min(300 if leg else 340, (W - 140) / max(map(len, rg)) - 40, (H - 110 - hq - (150 if leg else 0)) / len(rg) - 30); o = f'<div class="centre" style="bottom:{hq}px">'
+        hq, hl = 130 * sc["cq"], 150 * sc["cl"]; fx = bool(sc.get("suite") and prec and prec["ok"]); pt = prec["tab"] if fx else {}
+        par = min(b.get("par") or 5, 4 if len(its) in (4, 7, 8) else 5); rg = [list(range(i, min(i + par, len(its)))) for i in range(0, len(its), par)]; co = max(map(len, rg)); png = any(x.startswith("l-") for x in its)
+        cw, ch = (W - 140) / co - 40, (H - 110 - hq - hl) / len(rg) - 30; lw = min(300 if hl else 340, cw, ch); o = f'<div class="centre" style="bottom:{hq}px">'
         for g in rg:
             o += '<div class="rang">'
-            for i in g: o += f'<div class="{"ici" if i == ici else "pasici"}">' + images(P, its[i], 1, lw, tot + .15 * i) + "</div>"
+            for i in g:
+                vu = fx and i < len(pt["it"]); x = images(P, its[i], 1, cw if its[i].startswith("l-") else lw, tot + .15 * i, vu, h=ch if its[i].startswith("l-") else lw) if png else images(P, its[i], 1, lw, tot + .15 * i, vu)
+                o += f'<div class="{"ici" if i == ici else "pasici"}">{x}</div>'
+                if i == ici and vu: P.bond(f"e{P.n}", t0 + .2, 1.1)
             o += "</div>"
         if leg:
-            p = next((T.quand(n, T.trouve(n, leg)) for n in dits if T.trouve(n, leg) is not None), t0 + .3); o += bloc(P, [leg], W - 120, 140, 104, [min(p, sc["b"] - 1.5)], 0)
+            p = next((T.quand(n, T.trouve(n, leg)) for n in dits if T.trouve(n, leg) is not None), t0 + .3); o += bloc(P, [leg], W - 120, 140, 104, [min(p, sc["b"] - 1.5)], 0, vus={squelette(leg)} if pt.get("leg") == leg else ())
+        elif hl: o += f'<div style="height:{hl - 20}px"></div>'
         o += "</div>"
     elif k == "cols":
         C = next((v for v in b.values() if isinstance(v, list) and v and all(isinstance(c, list) and all(isinstance(x, str) for x in c) for c in v)), None)
@@ -383,6 +400,12 @@ def main(video, carte, script, timing, sortie, page=None):
         s["b"] = SC[i + 1]["a"] if i + 1 < len(SC) else D; s["fin"] = ordre[ordre.index(SC[i + 1]["et"][0][0]) - 1] if i + 1 < len(SC) else ordre[-1]
     for i, s in enumerate(SC[1:], 1):
         p = SC[i - 1]; s["suite"] = p["tab"]["k"] == s["tab"]["k"] == "txt" and bool({squelette(l) for l in p["tab"]["l"] if "_" in squelette(l)} & {squelette(l) for l in s["tab"]["l"]})
+        if p["tab"]["k"] == s["tab"]["k"] == "img" and p["tab"].get("par") == s["tab"].get("par"): s["suite"] = [famille(o) for o in p["tab"]["it"]] == [famille(o) for o in s["tab"]["it"]]
+    for i, s in enumerate(SC):                  # une suite de dessins garde la même mise en page : rien ne saute
+        a = b = i
+        while SC[a].get("suite") and SC[a]["tab"]["k"] == "img": a -= 1
+        while b + 1 < len(SC) and SC[b + 1].get("suite") and SC[b + 1]["tab"]["k"] == "img": b += 1
+        s["cq"], s["cl"] = (any(x["tab"].get(k) for x in SC[a:b + 1]) for k in ("q", "leg"))
     P = Page(); faits = 0; dess = 0; prec = None
     for i, s in enumerate(SC):
         c = dessine(P, s, T, ordre, prec); s["ok"] = c is not None; nom = f"s{i}"; suiv = SC[i + 1] if i + 1 < len(SC) else None
@@ -403,7 +426,8 @@ def main(video, carte, script, timing, sortie, page=None):
         i = j
     if faits < .7 * len(SC): stop(f"seulement {faits} tableaux sur {len(SC)} dans les types connus")
     d = page or tempfile.mkdtemp(); shutil.copytree(ICI, d, dirs_exist_ok=True); shutil.copy(video, d + "/base.mp4"); nl = "\n"
-    open(d + "/index.html", "w").write(f'<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=1920, height=1080"><title>{html.escape(str(S.get("titre", "")))}</title><script src="gsap.min.js"></script><style>{CSS}</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="{D}" data-width="1920" data-height="1080"><video id="base" class="clip" src="base.mp4" data-start="0" data-duration="{D}" data-track-index="0" data-has-audio="true" playsinline></video><div id="ard" data-layout-allow-overflow data-layout-allow-overlap>{"".join(fonds)}{nl.join(P.h)}<div id="eponge" data-layout-allow-overflow data-layout-allow-overlap></div><div id="ombre"></div></div><div id="cadre" data-layout-allow-overlap></div></div><script>window.__timelines=window.__timelines||{{}};const tl=gsap.timeline({{paused:true}});{nl}{nl.join(P.j)}{nl}window.__timelines["main"]=tl;</script></body></html>')
+    for x in set(re.findall(r'src="img/l-(\w+)\.png"', nl.join(P.h))): shutil.copy(os.path.join(LEC, x + ".png"), d + f"/img/l-{x}.png")
+    open(d + "/index.html", "w").write(f'<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=1920, height=1080"><title>{html.escape(str(S.get("titre", "")))}</title><script src="gsap.min.js"></script><style>{CSS}</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="{D}" data-width="1920" data-height="1080"><video id="base" class="clip" src="base.mp4" data-start="0" data-duration="{D}" data-track-index="0" data-has-audio="true" playsinline></video><div id="ard" data-layout-allow-overflow data-layout-allow-overlap>{"".join(fonds)}{nl.join(P.h)}<div id="eponge" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion></div><div id="ombre"></div></div><div id="cadre" data-layout-allow-overlap></div></div><script>window.__timelines=window.__timelines||{{}};const tl=gsap.timeline({{paused:true}});{nl}{nl.join(P.j)}{nl}window.__timelines["main"]=tl;</script></body></html>')
     json.dump({"id": "gribi", "name": "gribi"}, open(d + "/meta.json", "w")); json.dump({}, open(d + "/hyperframes.json", "w"))
     print(json.dumps({"tableaux": len(SC), "animes": faits, "dessins": dess, "types": [s["tab"]["k"] + ("" if s["ok"] else "*") for s in SC]}))
     if page: return
