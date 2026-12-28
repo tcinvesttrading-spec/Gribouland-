@@ -1,0 +1,48 @@
+name: Rythme lent
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: "Numéros d'épisodes, séparés par des virgules"
+        required: true
+  push:
+    branches:
+      - ralentir          # ralentir.json : {"n": [1015, 2015]}
+permissions:
+  contents: write
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    outputs:
+      n: ${{ steps.l.outputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        env:
+          SAISIE: ${{ github.event.inputs.n }}
+        run: |
+          if [ -n "$SAISIE" ]; then N=$(echo -n "$SAISIE" | jq -Rc 'split(",") | map(tonumber)'); else N=$(jq -c .n ralentir.json); fi
+          echo "n=$N" >> $GITHUB_OUTPUT
+  ralentir:
+    needs: liste
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        n: ${{ fromJson(needs.liste.outputs.n) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Outils
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq >/dev/null
+          pip install -q numpy scipy opencv-python-headless "audio-separator[cpu]"
+      - name: Rythme
+        run: bash outils/ralentir.sh ${{ matrix.n }}

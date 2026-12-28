@@ -88,6 +88,11 @@ jobs:
         run: |
           set -o pipefail
           bash prive/moteur/episode.sh ${{ matrix.lot.tranche }} ${{ matrix.lot.date }} 2>&1 | tee episode.log
+      - name: Rythme lent (voix posée, vraies pauses)
+        continue-on-error: true
+        run: |
+          [ -f ~/ep_${{ matrix.lot.tranche }}/envois.json ] || { echo "rien de neuf à ralentir"; exit 0; }
+          for N in $(jq -r '.[].n' ~/ep_${{ matrix.lot.tranche }}/envois.json | sort -u); do bash outils/ralentir.sh "$N"; done
       - name: Journal
         if: always()
         run: |

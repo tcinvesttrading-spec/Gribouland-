@@ -1,0 +1,21 @@
+#!/bin/bash
+# Met la vidéo et le Short d'un épisode au rythme lent, directement dans sa publication GitHub.
+# L'original est gardé à côté (video_HD_avant.mp4, short_avant.mp4). Un épisode déjà ralenti n'est jamais repris deux fois.
+# Usage : bash outils/ralentir.sh 2017
+set -e
+N="$1"; TAG="ep-$N"; ICI="$(cd "$(dirname "$0")" && pwd)"; D="$(mktemp -d)"; cd "$D"
+gh release download "$TAG" -p rythme.json 2>/dev/null || echo '{}' > rythme.json
+for F in video_HD short; do
+  gh release download "$TAG" -p "$F.mp4" --clobber || { echo "$N $F : absent"; continue; }
+  A=$(sha256sum "$F.mp4" | cut -d' ' -f1)
+  if [ "$(jq -r --arg f "$F" '.[$f] // ""' rythme.json)" = "$A" ]; then echo "$N $F : déjà au bon rythme"; continue; fi
+  if [ "$F" = short ]; then MAX="--max 88"; else MAX=""; fi
+  # version refaite à la main (branche « remplace ») : elle prend la place, sinon on ralentit
+  if [ "$F" = video_HD ] && curl -sfL -o lent.mp4 "https://raw.githubusercontent.com/$GH_REPO/remplace/$N.mp4" && ffprobe -v error lent.mp4; then echo "$N : version refaite"
+  else python3 "$ICI/ralentir.py" "$F.mp4" lent.mp4 $MAX; fi
+  cp "$F.mp4" "${F}_avant.mp4"; gh release upload "$TAG" "${F}_avant.mp4" --clobber
+  mv lent.mp4 "$F.mp4"; B=$(sha256sum "$F.mp4" | cut -d' ' -f1)
+  jq --arg f "$F" --arg b "$B" '.[$f]=$b' rythme.json > r2.json && mv r2.json rythme.json
+  gh release upload "$TAG" "$F.mp4" rythme.json --clobber
+  echo "$N $F : ralenti"
+done
