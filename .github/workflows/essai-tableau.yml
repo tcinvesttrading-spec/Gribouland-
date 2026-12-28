@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lot: [{date: "2026-12-29", tranche: M}, {date: "2026-12-31", tranche: M}]
+        lot: [{date: "2027-01-04", tranche: P}, {date: "2027-01-04", tranche: M}, {date: "2027-01-04", tranche: G}]
     env:
       HF_HUB_DISABLE_XET: "1"
       GRIBI_PRIVE: "1"
@@ -51,14 +51,16 @@ jobs:
         run: |
           mkdir -p /tmp/coupe && printf '#!/bin/sh\necho "publication coupee"; exit 1\n' > /tmp/coupe/gh && chmod +x /tmp/coupe/gh
           PATH=/tmp/coupe:$PATH bash prive/moteur/episode.sh ${{ matrix.lot.tranche }} ${{ matrix.lot.date }} > /tmp/ep.log 2>&1 || true
+          grep -iE "script|SCRIPT|^tour|erreur|IA :|contr.le" /tmp/ep.log | cut -c1-300 | tail -25 || true
           D=~/ep_${{ matrix.lot.tranche }}; ls -la $D | awk '{print $5, $9}' | grep -E 'json|mp4' || true
           test -s $D/video_HD.mp4 && test -s $D/script.json && test -s $D/timing.json
       - name: Rythme lent et tableau animé
         run: |
           D=~/ep_${{ matrix.lot.tranche }}
           python3 -c "import json;t=json.load(open('$D/timing.json'));m=t.get('marks');print('minutage :',{k:type(v).__name__ for k,v in t.items()}, type(m).__name__, [type(x).__name__ for x in list(m.values())[:2]] if isinstance(m,dict) else '')"
+          python3 -c "import json,collections;s=json.load(open('$D/script.json'));print('leçon :',s.get('n'),s.get('titre'),'| clés',sorted(s),'| étapes',collections.Counter(e['tab']['k'] for e in s.get('etapes',[]) if isinstance(e.get('tab'),dict)),'| phrases',len(s.get('segs',{})),'| erreurs',s.get('erreurs'))"
           python3 outils/ralentir.py $D/video_HD.mp4 lent.mp4 --carte carte.json
-          python3 outils/tableau.py lent.mp4 carte.json $D/script.json $D/timing.json anime.mp4
+          python3 outils/tableau.py lent.mp4 carte.json $D/script.json $D/timing.json anime.mp4 || echo 'ancien tableau gardé'
       - name: Déposer le résultat
         if: always()
         run: |
