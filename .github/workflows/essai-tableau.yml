@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lot: [{date: "2026-12-29", tranche: M}, {date: "2026-12-31", tranche: G}]
+        lot: [{date: "2026-12-29", tranche: M}, {date: "2026-12-31", tranche: M}]
     env:
       HF_HUB_DISABLE_XET: "1"
       GRIBI_PRIVE: "1"
@@ -37,7 +37,17 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fluidsynth fluid-soundfont-gm fonts-montserrat libcairo2-dev pkg-config jq >/dev/null
           pip install -q bpy==5.3.1 edge-tts mido scipy numpy pillow pycairo opencv-python-headless "audio-separator[cpu]" audioread huggingface_hub faster-whisper
           pip install -q --prefer-binary llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+      - name: Leçon déjà fabriquée ?
+        id: memo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/ep_${{ matrix.lot.tranche }}/script.json
+            ~/ep_${{ matrix.lot.tranche }}/timing.json
+            ~/ep_${{ matrix.lot.tranche }}/video_HD.mp4
+          key: essai-${{ matrix.lot.tranche }}-${{ matrix.lot.date }}
       - name: Fabriquer la leçon (publication coupée)
+        if: steps.memo.outputs.cache-hit != 'true'
         run: |
           mkdir -p /tmp/coupe && printf '#!/bin/sh\necho "publication coupee"; exit 1\n' > /tmp/coupe/gh && chmod +x /tmp/coupe/gh
           PATH=/tmp/coupe:$PATH bash prive/moteur/episode.sh ${{ matrix.lot.tranche }} ${{ matrix.lot.date }} > /tmp/ep.log 2>&1 || true
@@ -54,4 +64,4 @@ jobs:
         run: |
           mkdir -p /tmp/r && cp anime.mp4 /tmp/r/ 2>/dev/null || cp lent.mp4 /tmp/r/ 2>/dev/null || true
           git config user.name gribouland-robot; git config user.email robot@gribouland.invalid
-          git checkout -q --orphan essai-video-${{ matrix.lot.tranche }} && git rm -rqf . >/dev/null 2>&1; rm -rf prive; cp /tmp/r/* . 2>/dev/null; echo "essai" > LISEZMOI.txt; git add LISEZMOI.txt *.mp4 2>/dev/null; git commit -qm "Résultat de l'essai" && git push -q -f origin essai-video-${{ matrix.lot.tranche }}
+          git checkout -q --orphan essai-video-${{ matrix.lot.tranche }}-${{ matrix.lot.date }} && git rm -rqf . >/dev/null 2>&1; rm -rf prive; cp /tmp/r/* . 2>/dev/null; echo "essai" > LISEZMOI.txt; git add LISEZMOI.txt *.mp4 2>/dev/null; git commit -qm "Résultat de l'essai" && git push -q -f origin essai-video-${{ matrix.lot.tranche }}-${{ matrix.lot.date }}

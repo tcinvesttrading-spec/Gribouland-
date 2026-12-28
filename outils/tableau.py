@@ -227,7 +227,7 @@ def dessine(P, sc, T, ordre, prec):
         if bravo: o += images(P, ims[0], 1, 190, t0 + .2)
         o += bloc(P, ["# [j|" + b["t"] + "]" if (bravo or len(b["t"]) < 12) else "# " + b["t"]], W - 110, 400, 100, [tot])
         if ims and not bravo: o += '<div class="rang">' + "".join(images(P, x, 1, 190, t0 + .7 + i * .2) for i, x in enumerate(ims[:4])) + "</div>"
-        return o + "</div>" + (confettis(P, t0 + .3) if bravo else "")
+        return (confettis(P, t0 + .3) if bravo else "") + o + "</div>"
     if k == "txt":
         L = list(b["l"]); quand = []; pos = -1
         if len(sc["et"]) > 1 or "n" in b:
@@ -298,7 +298,7 @@ def dessine(P, sc, T, ordre, prec):
         if suite and "[v|" in " ".join(L) and "bravo" in txt.lower():
             for n in dits:
                 p = T.trouve(n, "bravo")
-                if p is not None: o += confettis(P, T.quand(n, p)); break
+                if p is not None: o = confettis(P, T.quand(n, p)) + o; break
     elif k == "img":
         its = [obj_connu(x) for x in b["it"]]; ici = b.get("ici"); leg = b.get("leg")
         if not all(its) or "n" in b or b.get("num") or len(its) > 8: return None
