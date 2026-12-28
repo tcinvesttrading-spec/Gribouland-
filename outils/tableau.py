@@ -110,7 +110,7 @@ class Page:
     def pop(s, i, t, d=.5): s.a(f'tl.fromTo("#{i}",{{scale:0,opacity:0}},{{scale:1,opacity:1,duration:{d},ease:"back.out(1.9)"}},{t:.2f});')
     def ecrit(s, i, t, d=.5): s.a(f'tl.fromTo("#{i}",{{clipPath:"inset(-25% 100% -25% 0%)"}},{{clipPath:"inset(-25% -6% -25% 0%)",duration:{d:.2f},ease:"power1.inOut"}},{t:.2f});')
     def bond(s, i, t, k=1.3): s.a(f'tl.to("#{i}",{{scale:{k},duration:.16,ease:"power2.out"}},{t:.2f}).to("#{i}",{{scale:1,duration:.34,ease:"back.out(2.5)"}},{t + .16:.2f});')
-def ligne_html(P, L, sz, t, dur=None, w=600):
+def ligne_html(P, L, sz, t, dur=None, w=600, fixe=False):
     """Écrit une ligne à la craie ; les fins de mots colorées tombent juste après."""
     o = []; n = sum(len(p) for m in L for p, _ in m); dur = dur or min(1.4, max(.35, n * .045)); av = 0; ph = []
     for m in L:
@@ -118,17 +118,21 @@ def ligne_html(P, L, sz, t, dur=None, w=600):
         for k, (p, c) in enumerate(m):
             i = P.id(); st = f' style="color:{COUL.get(c, "#fff")}"' if c else ""; trou = c == "o" and re.fullmatch(r"[.…]+", p)
             if trou: x += f'<span id="{i}" class="trou" style="width:{sz * 1.5:.0f}px;height:{sz * .95:.0f}px"></span>'; ph.append((i, "pop", av + .1))
-            elif c in ("r", "v", "j") and k > 0 and len(p) <= 5: x += f'<b id="{i}" class="bl"{st}>{html.escape(p)}</b>'; ph.append((i, "fin", dur + .15))
-            else: x += f'<span id="{i}" class="bl"{st}>{html.escape(p)}</span>'; ph.append((i, "ec", av, max(.12, dur * len(p) / n), c))
+            elif c in ("r", "v", "j") and k > 0 and len(p) <= 5: x += f'<b id="{i}" class="bl"{st}>{html.escape(p)}</b>'; ph.append((i, "fin", dur + .15) + (("V",) if c == "v" else ()))
+            else: x += f'<span id="{i}" class="bl"{st}>{html.escape(p)}</span>'; ph.append((i, "ec", av, max(.12, dur * len(p) / n), c) + (("V",) if c == "v" else ()))
             av += dur * len(p) / n
         o.append(f'<span class="mot">{x}</span>')
+    if fixe: ph = [("pop1",) + q for q in ph if L_vert(q)]
     for q in ph:
+        if q[0] == "pop1": P.pop(q[1], t + .35, .45); P.bond(q[1], t + .95, 1.3); continue
         if q[1] == "ec":
             P.ecrit(q[0], t + q[2], q[3])
             if q[4] in ("v", "j", "b", "r"): P.bond(q[0], t + dur + .25, 1.12)
         elif q[1] == "fin": P.pop(q[0], t + q[2], .45); P.bond(q[0], t + q[2] + .6, 1.35)
         else: P.pop(q[0], t + q[2], .4)
     return f'<div class="li" style="font-size:{sz:.0f}px;font-weight:{w}">{" ".join(o)}</div>', t + dur
+def L_vert(q): return q[-1] == "V"
+def squelette(l): return re.sub(r"\s+", " ", re.sub(r"\[[ov]\|[^\]]*\]", "_", l)).strip()
 def style_ligne(l):
     if l.startswith("# "): return l[2:], 1.32, 700
     if l.startswith("- "): return l[2:], .66, 500
@@ -151,7 +155,7 @@ def dessins_phrase(L):
             n = 1 if m[i] in UN else PL.get(m[i]); k = lemme(m[i + 1])
             if n and k and (i == 0 or m[i - 1] not in PRON) and DESSINS[k] not in out: out[DESSINS[k]] = (n, k)
     return [(d, n, k) for d, (n, k) in out.items()][:3]
-def bloc(P, L, maxw, maxh, base, quand, ecart=.32):
+def bloc(P, L, maxw, maxh, base, quand, ecart=.32, vus=()):
     """Bloc de lignes centré, à la plus grande taille qui tient."""
     T = [style_ligne(l) for l in L]; sz = base
     while True:
@@ -166,16 +170,20 @@ def bloc(P, L, maxw, maxh, base, quand, ecart=.32):
             R2 = [lignes(t, sz * f * k, maxw, w) for t, k, w in T]
             if all(R2) and seul(R2) == 0 and sz * f > 50: R, sz = R2, sz * f; break
     o = ""
-    for r, (_, k, w), t in zip(R, T, quand):
-        ch = cartes(P, r, sz, t)
+    for r, (_, k, w), t, brut in zip(R, T, quand, L):
+        fx = squelette(brut) in vus; ch = cartes(P, r, sz, t)
         if ch: o += f'<div class="para" style="margin-bottom:{sz * ecart:.0f}px">{ch}</div>'; continue
         o += f'<div class="para" style="margin-bottom:{sz * ecart:.0f}px">'
-        for x in r: h, t = ligne_html(P, x, sz * k, t, w=w); o += h
+        for x in r:
+            h, t2 = ligne_html(P, x, sz * k, t, w=w, fixe=fx); o += h; t = t if fx else t2
         o += "</div>"
     return o
-def images(P, d, n, w, t):
+def images(P, d, n, w, t, fixe=False):
     o = ""; w2 = w if n == 1 else w * .88
-    for k in range(n): i = P.id(); P.pop(i, t + k * .13, .45); o += f'<img id="{i}" class="im" src="img/{d}.svg" width="{w2:.0f}" height="{w2:.0f}" alt="">'
+    for k in range(n):
+        i = P.id()
+        if not fixe: P.pop(i, t + k * .13, .45)
+        o += f'<img id="{i}" class="im" src="img/{d}.svg" width="{w2:.0f}" height="{w2:.0f}" alt="">'
     return f'<div class="ims" style="height:{w:.0f}px">{o}</div>'
 G = [7]
 def alea(): G[0] = G[0] * 16807 % 2147483647; return G[0] / 2147483647
@@ -203,11 +211,13 @@ def scenes(S):
     return R
 def obj_connu(o):
     if o == "etoile": return "glowing-star"
+    m = re.fullmatch(r"boule:(\w+)", o or "")
+    if m: return f"boule-{m.group(1)}" if os.path.exists(os.path.join(ICI, "img", f"boule-{m.group(1)}.svg")) else None
     m = re.fullmatch(r"img:(\w+)", o or ""); k = m and lemme(m.group(1).replace("_", " ")); return DESSINS[k] if k else {"nounours": "teddy-bear"}.get(m and m.group(1))
 
 def dessine(P, sc, T, ordre, prec):
     """contenu d'une scène, ou None si ce type de tableau reste à l'ancienne"""
-    b, k, seg = sc["tab"], sc["tab"]["k"], sc["et"][0][0]; t0 = T.debut(seg); q = b.get("q"); hq = 0
+    b, k, seg = sc["tab"], sc["tab"]["k"], sc["et"][0][0]; t0 = T.debut(seg); tot = sc["a"] + .1; sc["dess"] = set(); vus = set(map(squelette, prec["tab"]["l"])) if prec and prec["ok"] and prec["tab"]["k"] == "txt" == k and sc.get("suite") else set(); q = b.get("q"); hq = 0
     dits = [n for n in ordre[ordre.index(seg):ordre.index(sc["fin"]) + 1]]; txt = " ".join(T.segs[n] for n in dits)
     if k == "titre":
         obj = b.get("obj") or []; bravo = "bravo" in b["t"].lower(); ims = [obj_connu(o) for o in obj]
@@ -215,7 +225,7 @@ def dessine(P, sc, T, ordre, prec):
         elif not all(ims): return None
         o = '<div class="centre">'
         if bravo: o += images(P, ims[0], 1, 190, t0 + .2)
-        o += bloc(P, ["# [j|" + b["t"] + "]" if (bravo or len(b["t"]) < 12) else "# " + b["t"]], W - 110, 400, 100, [t0 + .05])
+        o += bloc(P, ["# [j|" + b["t"] + "]" if (bravo or len(b["t"]) < 12) else "# " + b["t"]], W - 110, 400, 100, [tot])
         if ims and not bravo: o += '<div class="rang">' + "".join(images(P, x, 1, 190, t0 + .7 + i * .2) for i, x in enumerate(ims[:4])) + "</div>"
         return o + "</div>" + (confettis(P, t0 + .3) if bravo else "")
     if k == "txt":
@@ -232,14 +242,14 @@ def dessine(P, sc, T, ordre, prec):
                 p = T.trouve(seg, l, pos)
                 if p is not None and T.quand(seg, p) >= ti - .1: ti = max(ti, T.quand(seg, p) - .05); pos = p
                 quand.append(ti); ti += .45
-        quand[0] = min(quand[0], t0 + .8)          # jamais de tableau vide
+        quand[0] = min(quand[0], tot)          # jamais de tableau vide
         D = [dessin(l) for l in L]; ob = b.get("obj"); obs = [ob] if isinstance(ob, str) else list(ob or []); ims = [obj_connu(x) for x in obs]
         if not all(ims): return None
         if any(D): ims = [x for x in ims if x not in {d[0] for d in D if d}]
         if q: hq = 130
         # réponse d'une question : on ne réécrit pas tout, seule la bonne lettre tombe
-        suite = prec and prec["tab"].get("q")
-        if suite: quand = [min(x, t0 + .05 + .15 * i) for i, x in enumerate(quand)]
+        suite = bool(vus)
+        if suite: quand = [t0 if squelette(l) in vus else x for l, x in zip(L, quand)]
         paires = len(L) in (2, 4) and all(D) and all(D[i][1] == 1 and D[i + 1][1] > 1 and D[i][2] == D[i + 1][2] for i in range(0, len(L), 2))
         if paires:
             sz = 84 if len(L) == 4 else 96; o = '<div class="centre">'
@@ -263,7 +273,7 @@ def dessine(P, sc, T, ordre, prec):
             for l, d in zip(L, D):
                 while larg(nu(l), sz * style_ligne(l)[1]) * 1.02 + (wi(d[1]) if d else 0) > W - 130: sz *= .95
             for l, d, t in zip(L, D, quand):
-                x, m, w = style_ligne(l); o += '<div class="rang">' + (images(P, d[0], d[1], hl * .8, t) if d else "") + ligne_html(P, mots(x), sz * m, t + .05, w=w)[0] + "</div>"
+                x, m, w = style_ligne(l); fx = squelette(l) in vus; o += '<div class="rang">' + (images(P, d[0], d[1], hl * .8, t, fixe=fx) if d else "") + ligne_html(P, mots(x), sz * m, t + .05, w=w, fixe=fx)[0] + "</div>"
             o += "</div>"
         elif len(L) > 5:
             m = (len(L) + 1) // 2; o = '<div class="deux">' + "".join(f'<div class="colo">{bloc(P, L[a:z], 540, H - 80 - hq, 84, quand[a:z])}</div>' for a, z in ((0, m), (m, len(L)))) + "</div>"
@@ -276,19 +286,32 @@ def dessine(P, sc, T, ordre, prec):
                     if all(R) and sum(len(r) * z * k * 1.22 + z * .32 for r, (_, k, _) in zip(R, T2)) <= H - 90 - hq - hi: break
                     z *= .95
                 if z < 66: dp, hi = [], 0
-            o = f'<div class="centre{" cote" if ims else ""}" style="bottom:{hq}px"><div style="width:{W - 100 - wi}px">' + bloc(P, L, W - 110 - wi, H - 90 - hq - hi, 100, quand) + "</div>"
-            if ims: o += images(P, ims[0], 1, 220, t0 + .3)
+            o = f'<div class="centre{" cote" if ims else ""}" style="bottom:{hq}px"><div style="width:{W - 100 - wi}px">' + bloc(P, L, W - 110 - wi, H - 90 - hq - hi, 100, quand, vus=vus) + "</div>"
+            if ims: o += images(P, ims[0], 1, 220, t0 + .3, fixe=bool(vus) and ims[0] in prec["dess"]); sc["dess"].add(ims[0])
             if dp:
                 o += '<div class="rang">'
                 for d, n, kk in dp:
                     p = next((T.trouve(x, kk) for x in dits if T.trouve(x, kk) is not None), None); x = next((x for x in dits if T.trouve(x, kk) is not None), None)
-                    o += images(P, d, n if len(dp) == 1 else 1, 160, min(sc["b"] - 1.5, T.quand(x, p)) if x and not suite else t0 + .5)
+                    o += images(P, d, n if len(dp) == 1 else 1, 160, min(sc["b"] - 1.5, T.quand(x, p)) if x and not suite else t0 + .5, fixe=bool(vus) and d in prec["dess"]); sc["dess"].add(d)
                 o += "</div>"
             o += "</div>"
         if suite and "[v|" in " ".join(L) and "bravo" in txt.lower():
             for n in dits:
                 p = T.trouve(n, "bravo")
                 if p is not None: o += confettis(P, T.quand(n, p)); break
+    elif k == "img":
+        its = [obj_connu(x) for x in b["it"]]; ici = b.get("ici"); leg = b.get("leg")
+        if not all(its) or "n" in b or b.get("num") or len(its) > 8: return None
+        if q: hq = 130
+        par = min(b.get("par") or 5, 4 if len(its) in (4, 7, 8) else 5); rg = [list(range(i, min(i + par, len(its)))) for i in range(0, len(its), par)]
+        lw = min(300 if leg else 340, (W - 140) / max(map(len, rg)) - 40, (H - 110 - hq - (150 if leg else 0)) / len(rg) - 30); o = f'<div class="centre" style="bottom:{hq}px">'
+        for g in rg:
+            o += '<div class="rang">'
+            for i in g: o += f'<div class="{"ici" if i == ici else "pasici"}">' + images(P, its[i], 1, lw, tot + .15 * i) + "</div>"
+            o += "</div>"
+        if leg:
+            p = next((T.quand(n, T.trouve(n, leg)) for n in dits if T.trouve(n, leg) is not None), t0 + .3); o += bloc(P, [leg], W - 120, 140, 104, [min(p, sc["b"] - 1.5)], 0)
+        o += "</div>"
     elif k == "cols":
         C = next((v for v in b.values() if isinstance(v, list) and v and all(isinstance(c, list) and all(isinstance(x, str) for x in c) for c in v)), None)
         if not C or not 2 <= len(C) <= 3: return None
@@ -296,7 +319,7 @@ def dessine(P, sc, T, ordre, prec):
         if set(b) - connus - {cle} or b.get("bon") is not None: return None
         t = b.get("t"); tete = b.get("h"); haut = 0; o = ""
         if tete is not None and not (isinstance(tete, list) and len(tete) == len(C) and all(isinstance(x, str) for x in tete)): return None
-        if t: haut = 120; o += f'<div class="tete">{bloc(P, [t], W - 100, 100, 76, [t0 + .05], 0)}</div>'
+        if t: haut = 120; o += f'<div class="tete">{bloc(P, [t], W - 100, 100, 76, [tot], 0)}</div>'
         wc = (W - 60 - 24 * (len(C) - 1)) / len(C); o += f'<div class="cols" style="top:{haut + 30}px;bottom:{30 + (130 if q else 0)}px">'; pos = -1; ti = t0 + .35
         for i, c in enumerate(C):
             l = ([f"- {tete[i]}"] if tete else []) + c; qs = []
@@ -319,7 +342,7 @@ def dessine(P, sc, T, ordre, prec):
         esp = lambda p: p if p.endswith("'") else p + " "; h = (H - 170) / len(L); sz = min(h * .74, 92)
         while max(larg(esp(p), sz) for p, _, _ in L) + max(larg(r + f, sz, 700) for _, r, f in L) > W - 160: sz *= .95
         g = max(larg(esp(p), sz) for p, _, _ in L); d = max(larg(r + f, sz, 700) for _, r, f in L); x0 = (W - g - d) / 2 + g
-        o = f'<div class="tete">{bloc(P, [b["t"]], W - 100, 100, 76, [t0 + .05], 0)}</div>'
+        o = f'<div class="tete">{bloc(P, [b["t"]], W - 100, 100, 76, [tot], 0)}</div>'
         for i, ((p, r, f), t) in enumerate(zip(L, quand)):
             y = 140 + i * h; a, z, e = P.id(), P.id(), P.id(); P.ecrit(a, t, .3); P.ecrit(z, t + .25, .35); P.pop(e, t + .7, .45); P.bond(e, t + 1.25, 1.25)
             o += f'<div class="cj" style="top:{y:.0f}px;height:{h:.0f}px;font-size:{sz:.0f}px"><span class="pr" style="left:0;width:{x0:.0f}px;color:{COUL["g"]}"><span id="{a}" class="bl">{html.escape(esp(p)).replace(" ", "&nbsp;")}</span></span><span class="ra" style="left:{x0:.0f}px">' + (f'<span id="{z}" class="bl">{html.escape(r)}</span>' if r else f'<span id="{z}"></span>') + f'<b id="{e}" class="bl" style="color:{COUL["j"]}">{html.escape(f)}</b></span></div>'
@@ -336,12 +359,12 @@ CSS = """@font-face{font-family:Fredoka;font-weight:500;src:url(fredoka-500.ttf)
 #root{position:relative;width:1920px;height:1080px;font-family:Fredoka,Montserrat,"DejaVu Sans",sans-serif;font-weight:600;color:#fff}#base{position:absolute;inset:0;width:1920px;height:1080px}
 #cadre{position:absolute;left:640px;top:50px;width:1240px;height:822px;border-radius:46px;border:20px solid #a5622b;box-shadow:0 10px 0 #7a4319,0 18px 30px rgba(60,30,10,.35)}
 #ard{position:absolute;left:660px;top:70px;width:1200px;height:782px;border-radius:28px;overflow:hidden}
-#fond{position:absolute;inset:0;background:radial-gradient(900px 560px at 34% 26%,rgba(255,255,255,.11),rgba(255,255,255,0) 70%),radial-gradient(700px 420px at 84% 88%,rgba(255,255,255,.06),rgba(255,255,255,0) 70%),#0f4d32}
+.fond{position:absolute;inset:0;background:radial-gradient(900px 560px at 34% 26%,rgba(255,255,255,.11),rgba(255,255,255,0) 70%),radial-gradient(700px 420px at 84% 88%,rgba(255,255,255,.06),rgba(255,255,255,0) 70%),#0f4d32}
 #ombre{position:absolute;inset:0;border-radius:28px;box-shadow:inset 0 0 40px rgba(0,0,0,.38)}
 .scene,.cont{position:absolute;inset:0}.centre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}.cote{flex-direction:row;gap:10px}
 .para{text-align:center}.li{line-height:1.22;white-space:nowrap}.mot{display:inline-block;white-space:nowrap}.bl{display:inline-block;white-space:pre}
 .ims,.rang{display:flex;align-items:center;justify-content:center;gap:12px}.rang{gap:34px}.paire{display:flex;align-items:center;justify-content:center;gap:16px}.cel{width:440px;text-align:center}.large{width:560px}.fl{width:90px;text-align:center;font-size:76px;color:#ffd92e}
-.carte{display:inline-flex;align-items:center;justify-content:center;min-width:1.7em;height:1.5em;padding:0 .35em .12em;border-radius:.32em;font-weight:700;box-shadow:0 9px 0 rgba(0,0,0,.25)}.trou{display:inline-block;border:6px dashed #ffb54d;border-radius:20px;vertical-align:-0.18em;margin:0 6px}
+.ici{border-radius:34px;padding:14px;background:rgba(255,217,46,.30);border:5px solid #ffd92e}.pasici{padding:19px}.carte{display:inline-flex;align-items:center;justify-content:center;min-width:1.7em;height:1.5em;padding:0 .35em .12em;border-radius:.32em;font-weight:700;box-shadow:0 9px 0 rgba(0,0,0,.25)}.trou{display:inline-block;border:6px dashed #ffb54d;border-radius:20px;vertical-align:-0.18em;margin:0 6px}
 .grille{position:absolute;inset:30px 24px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:20px}.vig{width:268px;border-radius:30px;background:rgba(255,255,255,.09);border:4px solid rgba(255,255,255,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 .deux{position:absolute;inset:30px;display:flex;gap:20px}.colo{flex:1;display:flex;flex-direction:column;justify-content:center}
 .tete{position:absolute;left:50px;right:50px;top:28px;text-align:center}.cols{position:absolute;left:30px;right:30px;display:flex;gap:24px}.pan{border-radius:30px;background:rgba(255,255,255,.10);border:4px solid rgba(255,255,255,.2);display:flex;flex-direction:column;justify-content:center}
@@ -358,26 +381,35 @@ def main(video, carte, script, timing, sortie, page=None):
     for i, s in enumerate(SC): s["a"] = 0 if i == 0 else round(T.debut(s["et"][0][0]) - .4, 2)
     for i, s in enumerate(SC):
         s["b"] = SC[i + 1]["a"] if i + 1 < len(SC) else D; s["fin"] = ordre[ordre.index(SC[i + 1]["et"][0][0]) - 1] if i + 1 < len(SC) else ordre[-1]
+    for i, s in enumerate(SC[1:], 1):
+        p = SC[i - 1]; s["suite"] = p["tab"]["k"] == s["tab"]["k"] == "txt" and bool({squelette(l) for l in p["tab"]["l"] if "_" in squelette(l)} & {squelette(l) for l in s["tab"]["l"]})
     P = Page(); faits = 0; dess = 0; prec = None
     for i, s in enumerate(SC):
         c = dessine(P, s, T, ordre, prec); s["ok"] = c is not None; nom = f"s{i}"; suiv = SC[i + 1] if i + 1 < len(SC) else None
         if c is None:
-            P.a(f'tl.to("#fond",{{opacity:0,duration:.2}},{s["a"] + .05:.2f});'); P.a(f'tl.to("#fond",{{opacity:1,duration:.2}},{max(s["a"] + .3, s["b"] - .25):.2f});') if suiv else None; prec = s; continue
+            prec = s; continue
         faits += 1; dess += c.count("<img")
         P.h.append(f'<div id="{nom}" class="clip scene" data-start="{s["a"]}" data-duration="{s["b"] - s["a"]:.2f}" data-track-index="2" data-layout-allow-overflow><div id="{nom}c" class="cont" data-layout-allow-overflow>{c}</div></div>')
-        if suiv and not s["tab"].get("q"):     # l'éponge efface, sauf entre une question et sa réponse
+        if suiv and not suiv.get("suite"):     # l'éponge efface, sauf entre une question et sa réponse
             P.a(f'tl.fromTo("#{nom}c",{{clipPath:"inset(0% 0% 0% 0%)"}},{{clipPath:"inset(0% 0% 0% 100%)",duration:.38,ease:"none"}},{s["b"] - .43:.2f});')
             P.a(f'tl.fromTo("#eponge",{{x:-190,opacity:1}},{{x:1250,opacity:1,duration:.46,ease:"none",immediateRender:false}},{s["b"] - .47:.2f});')
         prec = s
+    # fond du nouveau tableau : absent pendant les scènes gardées à l'ancienne
+    fonds = []; i = 0
+    while i < len(SC):
+        j = i
+        while j < len(SC) and SC[j]["ok"] == SC[i]["ok"]: j += 1
+        if SC[i]["ok"]: fonds.append(f'<div id="fond{i}" class="clip fond" data-start="{SC[i]["a"]}" data-duration="{SC[j - 1]["b"] - SC[i]["a"]:.2f}" data-track-index="1" data-layout-allow-overlap></div>')
+        i = j
     if faits < .7 * len(SC): stop(f"seulement {faits} tableaux sur {len(SC)} dans les types connus")
     d = page or tempfile.mkdtemp(); shutil.copytree(ICI, d, dirs_exist_ok=True); shutil.copy(video, d + "/base.mp4"); nl = "\n"
-    open(d + "/index.html", "w").write(f'<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=1920, height=1080"><title>{html.escape(str(S.get("titre", "")))}</title><script src="gsap.min.js"></script><style>{CSS}</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="{D}" data-width="1920" data-height="1080"><video id="base" class="clip" src="base.mp4" data-start="0" data-duration="{D}" data-track-index="0" data-has-audio="true" playsinline></video><div id="ard" data-layout-allow-overflow data-layout-allow-overlap><div id="fond"></div>{nl.join(P.h)}<div id="eponge" data-layout-allow-overflow data-layout-allow-overlap></div><div id="ombre"></div></div><div id="cadre" data-layout-allow-overlap></div></div><script>window.__timelines=window.__timelines||{{}};const tl=gsap.timeline({{paused:true}});{nl}{nl.join(P.j)}{nl}window.__timelines["main"]=tl;</script></body></html>')
+    open(d + "/index.html", "w").write(f'<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=1920, height=1080"><title>{html.escape(str(S.get("titre", "")))}</title><script src="gsap.min.js"></script><style>{CSS}</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="{D}" data-width="1920" data-height="1080"><video id="base" class="clip" src="base.mp4" data-start="0" data-duration="{D}" data-track-index="0" data-has-audio="true" playsinline></video><div id="ard" data-layout-allow-overflow data-layout-allow-overlap>{"".join(fonds)}{nl.join(P.h)}<div id="eponge" data-layout-allow-overflow data-layout-allow-overlap></div><div id="ombre"></div></div><div id="cadre" data-layout-allow-overlap></div></div><script>window.__timelines=window.__timelines||{{}};const tl=gsap.timeline({{paused:true}});{nl}{nl.join(P.j)}{nl}window.__timelines["main"]=tl;</script></body></html>')
     json.dump({"id": "gribi", "name": "gribi"}, open(d + "/meta.json", "w")); json.dump({}, open(d + "/hyperframes.json", "w"))
     print(json.dumps({"tableaux": len(SC), "animes": faits, "dessins": dess, "types": [s["tab"]["k"] + ("" if s["ok"] else "*") for s in SC]}))
     if page: return
     env = dict(os.environ, DO_NOT_TRACK="1", HYPERFRAMES_NO_TELEMETRY="1"); hf = ["npx", "--yes", f"hyperframes@{VERSION}"]
     r = subprocess.run(hf + ["check"], cwd=d, env=env, capture_output=True, text=True)
-    if r.returncode: print((r.stdout + r.stderr)[-1500:]); stop("contrôle HyperFrames raté")
+    if r.returncode: print("\n".join(l[:300] for l in (r.stdout + r.stderr).splitlines() if "✗" in l or "Fix:" in l or "Check" in l)[:3000]); stop("contrôle HyperFrames raté")
     r = subprocess.run(hf + ["render", "--fps", "24", "--quality", "looks", "--crf", "20", "--output", d + "/r.mp4"], cwd=d, env=env, capture_output=True, text=True)
     if r.returncode or not os.path.exists(d + "/r.mp4"): print((r.stdout + r.stderr)[-1500:]); stop("rendu raté")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", d + "/r.mp4", "-i", video, "-map", "0:v", "-map", "1:a", "-c", "copy", "-movflags", "+faststart", "-shortest", sortie], check=True)

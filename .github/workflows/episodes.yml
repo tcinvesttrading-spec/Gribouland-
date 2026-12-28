@@ -64,6 +64,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      - uses: actions/setup-node@v4        # tableau animé (HyperFrames)
+        with:
+          node-version: "22"
       - name: Ouvrir le coffre
         env:
           GRIBI_KEY: ${{ secrets.GRIBI_KEY || vars.GRIBI_KEY || secrets.gribi_key }}
@@ -88,11 +91,11 @@ jobs:
         run: |
           set -o pipefail
           bash prive/moteur/episode.sh ${{ matrix.lot.tranche }} ${{ matrix.lot.date }} 2>&1 | tee episode.log
-      - name: Rythme lent (voix posée, vraies pauses)
+      - name: Rythme lent et tableau animé
         continue-on-error: true
         run: |
           [ -f ~/ep_${{ matrix.lot.tranche }}/envois.json ] || { echo "rien de neuf à ralentir"; exit 0; }
-          for N in $(jq -r '.[].n' ~/ep_${{ matrix.lot.tranche }}/envois.json | sort -u); do bash outils/ralentir.sh "$N"; done
+          for N in $(jq -r '.[].n' ~/ep_${{ matrix.lot.tranche }}/envois.json | sort -u); do EPDIR=~/ep_${{ matrix.lot.tranche }} bash outils/ralentir.sh "$N"; done
       - name: Journal
         if: always()
         run: |

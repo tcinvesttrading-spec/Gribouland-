@@ -9,6 +9,10 @@ jobs:
   essai:
     runs-on: ubuntu-latest
     timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        lot: [{date: "2026-12-29", tranche: M}, {date: "2026-12-31", tranche: G}]
     env:
       HF_HUB_DISABLE_XET: "1"
       GRIBI_PRIVE: "1"
@@ -36,12 +40,12 @@ jobs:
       - name: Fabriquer la leçon (publication coupée)
         run: |
           mkdir -p /tmp/coupe && printf '#!/bin/sh\necho "publication coupee"; exit 1\n' > /tmp/coupe/gh && chmod +x /tmp/coupe/gh
-          PATH=/tmp/coupe:$PATH bash prive/moteur/episode.sh $(jq -r .tranche essai.json) $(jq -r .date essai.json) > /tmp/ep.log 2>&1 || true
-          D=~/ep_$(jq -r .tranche essai.json); ls -la $D | awk '{print $5, $9}' | grep -E 'json|mp4' || true
+          PATH=/tmp/coupe:$PATH bash prive/moteur/episode.sh ${{ matrix.lot.tranche }} ${{ matrix.lot.date }} > /tmp/ep.log 2>&1 || true
+          D=~/ep_${{ matrix.lot.tranche }}; ls -la $D | awk '{print $5, $9}' | grep -E 'json|mp4' || true
           test -s $D/video_HD.mp4 && test -s $D/script.json && test -s $D/timing.json
       - name: Rythme lent et tableau animé
         run: |
-          D=~/ep_$(jq -r .tranche essai.json)
+          D=~/ep_${{ matrix.lot.tranche }}
           python3 -c "import json;t=json.load(open('$D/timing.json'));m=t.get('marks');print('minutage :',{k:type(v).__name__ for k,v in t.items()}, type(m).__name__, [type(x).__name__ for x in list(m.values())[:2]] if isinstance(m,dict) else '')"
           python3 outils/ralentir.py $D/video_HD.mp4 lent.mp4 --carte carte.json
           python3 outils/tableau.py lent.mp4 carte.json $D/script.json $D/timing.json anime.mp4
@@ -50,4 +54,4 @@ jobs:
         run: |
           mkdir -p /tmp/r && cp anime.mp4 /tmp/r/ 2>/dev/null || cp lent.mp4 /tmp/r/ 2>/dev/null || true
           git config user.name gribouland-robot; git config user.email robot@gribouland.invalid
-          git checkout -q --orphan essai-video && git rm -rqf . >/dev/null 2>&1; rm -rf prive; cp /tmp/r/* . 2>/dev/null; echo "essai" > LISEZMOI.txt; git add LISEZMOI.txt *.mp4 2>/dev/null; git commit -qm "Résultat de l'essai" && git push -q -f origin essai-video
+          git checkout -q --orphan essai-video-${{ matrix.lot.tranche }} && git rm -rqf . >/dev/null 2>&1; rm -rf prive; cp /tmp/r/* . 2>/dev/null; echo "essai" > LISEZMOI.txt; git add LISEZMOI.txt *.mp4 2>/dev/null; git commit -qm "Résultat de l'essai" && git push -q -f origin essai-video-${{ matrix.lot.tranche }}
