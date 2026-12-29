@@ -1,6 +1,6 @@
 {
  "prive": false,
- "envoi": true,
+ "envoi": false,
  "envoi_a_partir_du": "2026-12-29T10:30",
- "note": "prive : true pour tout mettre en privé ; envoi : true pour laisser partir la file vers YouTube, à partir de la date indiquée (heure UTC)"
+ "note": "prive : true pour tout mettre en privé ; envoi : true pour laisser partir la file vers YouTube, à partir de la date indiquée (heure UTC). Pause du 29/12 au soir : voix trop lente et robotique (Tony), file en réparation."
 }

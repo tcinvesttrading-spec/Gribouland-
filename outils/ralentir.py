@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Ralentit une leçon de Gribi déjà montée, sans la refaire.
-- voix 22 % plus lente (timbre conservé) et vraies pauses entre les groupes de mots ;
+"""Pose une leçon de Gribi déjà montée, sans la refaire.
+- la voix n'est JAMAIS étirée (Tony, 29/12 : « trop lent, on dirait un robot ») : seules les pauses entre les groupes de mots s'allongent, un peu ;
 - image recalée sur la nouvelle voix : la bouche suit, les sauts gardent leur vitesse ;
 - musique de fond remise en boucle à sa vitesse normale.
 Usage : ralentir.py entree.mp4 sortie.mp4 [--max SECONDES] [--carte carte.json]"""
 import sys, os, json, glob, subprocess, tempfile, shutil
 import numpy as np, cv2, scipy.io.wavfile as W, scipy.signal as S
-VIT = 1.22
+VIT = 1.0
 SR = 44100
 
 def cmd(*a, **k): return subprocess.run(a, check=True, **k)
@@ -36,11 +36,11 @@ def paroles(vo):
     return s
 
 def pause(g, k=1.0):
-    """durée de la nouvelle pause selon la pause d'origine (même réglage que la leçon validée par Tony)"""
-    if g >= 3: p = g * 1.1 + .6 * k          # temps de réflexion, compte à rebours, dictée
-    elif g >= 1.5: p = max(2.6 * k, g * 1.2)
-    else: p = min(2.6, .35 + 2.2 * g) * k
-    return max(p, g * 1.05)
+    """durée de la nouvelle pause selon la pause d'origine : une respiration, pas un blanc"""
+    if g >= 3: p = g                         # temps de réflexion, compte à rebours, dictée : déjà assez long
+    elif g >= 1.5: p = max(1.8 * k, g)
+    else: p = min(1.5, .15 + 1.5 * g) * k
+    return max(p, g)
 
 def boucle(mu, L):
     """musique : une période répétée si on la trouve, sinon fondu enchaîné"""
@@ -82,12 +82,12 @@ def main(src, dst, maxi=None, carte=None):
         bornes = [(0, seg[0][0], max(.5, seg[0][0]))] + [(seg[i][1], seg[i + 1][0], pause(seg[i + 1][0] - seg[i][1], k)) for i in range(len(seg) - 1)] + [(seg[-1][1], fin, max(1.4, fin - seg[-1][1]))]
         tot = sum(c for *_, c in bornes) + vit * sum(b - a for a, b in seg)
         if not maxi or tot <= maxi: break
-        k *= .9; vit = max(1.1, vit - .01)
+        k *= .9
     D = np.full(n, dt * vit)
     for a, b, c in bornes:
         i0, i1 = round(a / dt), min(n, round(b / dt)); m = i1 - i0
         if m <= 0: continue
-        base = dt * 1.05; reste = c - m * base
+        base = dt; reste = c - m * base
         if reste <= 0: D[i0:i1] = c / m; continue
         q = np.minimum(N - 1, ((np.arange(i0, i1) + .5) * dt * FPS).astype(int)); wg = 1 / (.12 + ag[q]) ** 2
         wg = np.convolve(np.pad(wg, 4, "edge"), np.ones(9) / 9, "valid"); D[i0:i1] = base + reste * wg / wg.sum()
@@ -98,6 +98,7 @@ def main(src, dst, maxi=None, carte=None):
     for i, (a, b) in enumerate(seg):
         av = min(.05, (a - seg[i - 1][1]) / 2 if i else a); ap = min(.09, (seg[i + 1][0] - b) / 2 if i + 1 < len(seg) else .09)
         x = vo[int((a - av) * SR):int((b + ap) * SR)].copy(); q = min(int(.02 * SR), len(x) // 4); x[:q] *= np.linspace(0, 1, q); q = min(int(.05 * SR), len(x) // 4); x[-q:] *= np.linspace(1, 0, q)
+        if vit == 1: y = x; s = max(0, int((M(a) - av) * SR)); y = y[:L - s]; out[s:s + len(y)] += y; continue      # la voix d'origine, intacte
         r = cmd("ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"apad=pad_dur=0.3,rubberband=tempo={1 / vit:.5f}:pitchq=quality:formant=preserved:transients=smooth", "-f", "f32le", "-", input=x.astype(np.float32).tobytes(), capture_output=True)
         y = np.frombuffer(r.stdout, np.float32)[:int(len(x) * vit) + int(.02 * SR)]; s = max(0, int((M(a) - av * vit) * SR)); y = y[:L - s]; out[s:s + len(y)] += y
     mus, per = boucle(mu, L); e = int(DUR * SR); f = np.ones(L); q = int(1.5 * SR); f[e - q:e] = np.linspace(1, 0, q); f[:SR // 2] = np.linspace(0, 1, SR // 2)
@@ -131,7 +132,7 @@ def main(src, dst, maxi=None, carte=None):
     # --- garde-fou : durée plausible, voix bien présente à chaque endroit prévu
     c = cv2.VideoCapture(tmp); dur = c.get(cv2.CAP_PROP_FRAME_COUNT) / c.get(cv2.CAP_PROP_FPS)
     muets = sum(1 for a, b in seg if np.sqrt((out[int(M(a) * SR):int(M(b) * SR)] ** 2).mean()) < .25 * np.sqrt((vo[int(a * SR):int(b * SR)] ** 2).mean()))
-    if abs(dur - DUR) > .2 or muets or not 1.05 < DUR / fin < 2.6: raise SystemExit(f"contrôle raté : durée {dur:.1f}/{DUR:.1f}, muets {muets}")
+    if abs(dur - DUR) > .2 or muets or not .99 < DUR / fin < 2.6: raise SystemExit(f"contrôle raté : durée {dur:.1f}/{DUR:.1f}, muets {muets}")
     shutil.move(tmp, dst); shutil.rmtree(d, ignore_errors=True)
     print(json.dumps({"avant": round(fin, 1), "apres": round(DUR, 1), "groupes": len(seg), "vitesse": round(vit, 2), "pauses": round(k, 2), "musique_boucle_s": per, "images": nb}))
 
