@@ -27,6 +27,7 @@ jobs:
         run: |
           gpg --batch --quiet --passphrase "$GRIBI_KEY" -d prive.tar.gz.gpg | tar xz
           git fetch -q origin journal && git worktree add -q -B journal /tmp/j origin/journal
+          python3 outils/livres.py /tmp/j || true          # le bon livre sous chaque vidéo
           python3 prive/moteur/envoi.py /tmp/j | tee envoi.log
           echo "::notice title=Envoi::$(tail -1 envoi.log)"
           cd /tmp/j && git config user.name gribouland-robot && git config user.email robot@gribouland.invalid
