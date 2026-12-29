@@ -326,7 +326,7 @@ def dessine(P, sc, T, ordre, prec):
                 if i == ici and vu: P.bond(f"e{P.n}", t0 + .2, 1.1)
             o += "</div>"
         if leg:
-            p = next((T.quand(n, T.trouve(n, leg)) for n in dits if T.trouve(n, leg) is not None), t0 + .3); o += bloc(P, [leg], W - 120, 140, 104, [min(p, sc["b"] - 1.5)], 0, vus={squelette(leg)} if pt.get("leg") == leg else ())
+            p = next((T.quand(n, T.trouve(n, leg)) for n in dits if T.trouve(n, leg) is not None), t0 + .3); o += bloc(P, [leg], W - 120, 140, 104, [max(t0 + .3, min(p, sc["b"] - 3.2))], 0, vus={squelette(leg)} if pt.get("leg") == leg else ())
         elif hl: o += f'<div style="height:{hl - 20}px"></div>'
         o += "</div>"
     elif k == "cols":
