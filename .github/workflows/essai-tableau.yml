@@ -41,12 +41,13 @@ jobs:
         run: python3 -c 'import PIL' 2>/dev/null || pip install -q pillow; python3 lecons/installe.py prive
       - name: Leçon déjà fabriquée ?
         id: memo
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: |
             ~/ep_${{ matrix.lot.tranche }}/script.json
             ~/ep_${{ matrix.lot.tranche }}/timing.json
             ~/ep_${{ matrix.lot.tranche }}/video_HD.mp4
+            ~/ep_${{ matrix.lot.tranche }}/short.mp4
           key: essai-${{ matrix.lot.tranche }}-${{ matrix.lot.date }}
       - name: Fabriquer la leçon (publication coupée)
         if: steps.memo.outputs.cache-hit != 'true'
@@ -56,6 +57,16 @@ jobs:
           grep -iE "script|SCRIPT|^tour|erreur|IA :|contr.le" /tmp/ep.log | cut -c1-300 | tail -25 || true
           D=~/ep_${{ matrix.lot.tranche }}; ls -la $D | awk '{print $5, $9}' | grep -E 'json|mp4' || true
           test -s $D/video_HD.mp4 && test -s $D/script.json && test -s $D/timing.json
+      - name: Garder la leçon fabriquée
+        if: steps.memo.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/ep_${{ matrix.lot.tranche }}/script.json
+            ~/ep_${{ matrix.lot.tranche }}/timing.json
+            ~/ep_${{ matrix.lot.tranche }}/video_HD.mp4
+            ~/ep_${{ matrix.lot.tranche }}/short.mp4
+          key: essai-${{ matrix.lot.tranche }}-${{ matrix.lot.date }}
       - name: Rythme lent et tableau animé
         run: |
           D=~/ep_${{ matrix.lot.tranche }}
@@ -66,6 +77,6 @@ jobs:
       - name: Déposer le résultat
         if: always()
         run: |
-          mkdir -p /tmp/r; cp ~/ep_${{ matrix.lot.tranche }}/short.mp4 ~/ep_${{ matrix.lot.tranche }}/controle.json /tmp/r/ 2>/dev/null; cp anime.mp4 /tmp/r/ 2>/dev/null || cp lent.mp4 /tmp/r/ 2>/dev/null || true
+          mkdir -p /tmp/r; cp ~/ep_${{ matrix.lot.tranche }}/short.mp4 /tmp/r/ 2>/dev/null || true; cp anime.mp4 /tmp/r/ 2>/dev/null || cp lent.mp4 /tmp/r/ 2>/dev/null || true
           git config user.name gribouland-robot; git config user.email robot@gribouland.invalid
-          git checkout -q --orphan essai-video-${{ matrix.lot.tranche }}-${{ matrix.lot.date }} && git rm -rqf . >/dev/null 2>&1; rm -rf prive; cp /tmp/r/* . 2>/dev/null; echo "essai" > LISEZMOI.txt; git add LISEZMOI.txt *.mp4 *.json 2>/dev/null; git commit -qm "Résultat de l'essai" && git push -q -f origin essai-video-${{ matrix.lot.tranche }}-${{ matrix.lot.date }}
+          git checkout -q --orphan essai-video-${{ matrix.lot.tranche }}-${{ matrix.lot.date }} && git rm -rqf . >/dev/null 2>&1; rm -rf prive; cp /tmp/r/* . 2>/dev/null; echo "essai" > LISEZMOI.txt; git add LISEZMOI.txt *.mp4; git commit -qm "Résultat de l'essai" && git push -q -f origin essai-video-${{ matrix.lot.tranche }}-${{ matrix.lot.date }}
