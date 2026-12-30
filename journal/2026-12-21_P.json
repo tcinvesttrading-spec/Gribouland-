@@ -1,4 +1,45 @@
 {
-  "echec": true,
-  "fin_du_journal": "== P 2026-12-21 : écriture du script\nLECON RELUE 1008 Compte les cadeaux de 1 à 5 26 phrases\n== 1008 : voix (Estelle)\ne01 2.28 s juste 0.96  | Coucou les amis ! / C'est moi, Gribi ! |  Coucou les amis [1 prises, 3 s] /  C'est moi, Gribi ! [4 prises, 12 s]\ne02 2.61 s juste 1.00  | Le Père Noël a laissé des cadeaux. / On les compte ensemble ? |  Le père Noël a laissé des cadeaux. [3 prises, 9 s] /  On les compte ensemble ? [3 prises, 7 s]\ne03 1.32 s juste 0.96  | Voici un cadeau. Un ! |  Voici un cadeau. [1 prises, 3 s]\ne04 1.93 s juste 1.00  | Encore un cadeau ! / Maintenant, il y en a deux. |  Encore un cadeau ? [1 prises, 3 s] /  Maintenant, il y en a deux. [3 prises, 8 s]\ne05 1.97 s juste 1.00  | Et encore un ! / Maintenant, il y en a trois. |  Et encore un. [3 prises, 7 s] /  Maintenant, il y en a trois. [3 prises, 8 s]\ne06 2.23 s juste 0.96  | Oh, un autre cadeau ! / Maintenant, il y en a quatre. |  Oh, un autre cadeau ! [1 prises, 5 s] /  Maintenant, il y en a quatre. [3 prises, 8 s]\ne07 2.14 s juste 1.00  | Et le dernier ! / Maintenant, il y en a cinq. |  et le dernier [1 prises, 2 s] /  Maintenant il y en a cinq. [3 prises, 8 s]\ne08 2.61 s juste 0.94  | On recompte ensemble, avec le doigt. / Tu es prêt ? |  On reconte ensemble avec le doigt. [1 prises, 3 s] /  Tu es prêt ? [3 prises, 7 s]\nTraceback (most recent call last):\n  File \"/home/runner/work/Gribouland-/Gribouland-/prive/manga/voix_manga.py\", line 67, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/Gribouland-/Gribouland-/prive/manga/voix_manga.py\", line 60, in main\n    x, r, dit = une(p); r_ = min(r_, r); dits.append(dit)\n                ~~~^^^\n  File \"/home/runner/work/Gribouland-/Gribouland-/prive/manga/voix_manga.py\", line 54, in une\n    if best is None or note > best[0] + 1e-6: best = (note, r, a, dit)\n                                                                  ^^^\nUnboundLocalError: cannot access local variable 'dit' where it is not associated with a value"
+ "n": 1008,
+ "tranche": "P",
+ "date": "2026-12-21",
+ "titre": "Compte les cadeaux de 1 à 5",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 27.1,
+  "p10_db": 13.3,
+  "musique_extra_db": -15.0
+ },
+ "duree": 69.0,
+ "controle": {
+  "problemes": [],
+  "ressemblance_voix": {
+   "e01": 0.96,
+   "e02": 1,
+   "e03": 0.96,
+   "e04": 1,
+   "e05": 1,
+   "e06": 0.96,
+   "e07": 1,
+   "e08": 0.94,
+   "e09": 0.96,
+   "e10": 0.96,
+   "e11": 0.96,
+   "e12": 1,
+   "e13": 0.96,
+   "e14": 0.96,
+   "e15": 1,
+   "e16": 0.96,
+   "e17": 1,
+   "e18": 1,
+   "e19": 1,
+   "e20": 1,
+   "e21": 0.96,
+   "e22": 1,
+   "e23": 1,
+   "e24": 1,
+   "e25": 1,
+   "e26": 1
+  }
+ }
 }
