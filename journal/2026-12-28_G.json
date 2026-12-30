@@ -6,11 +6,11 @@
  "privacy": "public",
  "raisons": [],
  "voix_musique": {
-  "mediane_db": 25.8,
+  "mediane_db": 26.2,
   "p10_db": 11.2,
   "musique_extra_db": -15.0
  },
- "duree": 89.0,
+ "duree": 92.5,
  "controle": {
   "problemes": [],
   "ressemblance_voix": {
@@ -32,9 +32,9 @@
    "e16": 1,
    "e17": 1,
    "e18": 1,
-   "e19": 0.96,
+   "e19": 1,
    "e20": 1,
-   "e21": 1,
+   "e21": 0.94,
    "e22": 1,
    "e23": 0.96,
    "e24": 1,
