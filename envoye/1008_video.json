@@ -13,15 +13,11 @@
   "nombres"
  ],
  "privacy": "public",
- "remplace": [
-  "KLBm2c02-OA"
- ],
+ "remplace": [],
  "genre": "video",
  "video_url": "https://github.com/tcinvesttrading-spec/Gribouland-/releases/download/ep-1008/video_HD.mp4",
- "title": "🎁 1, 2, 3... Compte les cadeaux avec Gribi ! | 2-5 ans",
+ "title": "Compte les cadeaux de 1 à 5 | Gribi 2-5 ans",
  "description": "Avec Gribi, les tout-petits comptent les cadeaux de Noël de 1 à 5, doucement, un par un.\nÀ chaque nombre, un nouveau cadeau apparaît.\n📚 Le livre de Gribi, Coloriages magiques Dinosaures (additions, 6-8 ans) : https://www.amazon.fr/dp/B0HVM1RXGV\n#maternelle #apprendreenjouant",
- "playlist": "PLYFfdJ5jUiOk",
- "facebook_text": "",
- "a_partir_de": "2026-12-30T15:09:00Z",
- "envoye_le": "2026-12-30 15:09 UTC"
+ "confirme": true,
+ "envoye_le": "2026-12-29 00:00 UTC"
 }
