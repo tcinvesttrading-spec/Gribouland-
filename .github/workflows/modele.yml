@@ -1,0 +1,89 @@
+name: Vidéos retenue
+on:
+  push:
+    branches: [modele]
+permissions:
+  contents: write
+jobs:
+  table:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix: {f: [t], k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}
+    env:
+      GRIBI_KEY: ${{ secrets.GRIBI_KEY || vars.GRIBI_KEY || secrets.gribi_key }}
+      FILM: ${{ matrix.f }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: gpg --batch --quiet --passphrase "$GRIBI_KEY" -d prive.tar.gz.gpg | tar xz
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libgl1 libxkbcommon0 libsm6 libxext6 >/dev/null; pip install -q bpy==5.3.1 pillow numpy
+      - name: Dessiner
+        run: |
+          export GRIBI_KIT=$PWD/prive/kit; cd prive/modele; read A B < <(python3 morceaux.py ${{ matrix.k }}); echo "images $A a $B"
+          for e in 1 2 3; do python3 film.py --anim $A $B --res 1920 --spp 12 --out $HOME/im > $HOME/log.txt 2>&1 && break; tail -5 $HOME/log.txt; done
+          test $(ls $HOME/im/f_*.png | wc -l) = $((B-A))
+          python3 sous.py $HOME/im
+          P=$HOME/${FILM}_$(printf %05d $A).mp4
+          ffmpeg -v error -y -framerate 24 -start_number $A -i $HOME/im/f_%05d.png -c:v libx264 -preset slow -crf 17 -maxrate 5500k -bufsize 11000k -pix_fmt yuv420p -g 48 $P
+          gpg --batch --yes --quiet --passphrase "$GRIBI_KEY" -c $P; mkdir -p $HOME/envoi; mv $P.gpg $HOME/envoi/
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ matrix.f }}${{ matrix.k }}", path: "~/envoi", retention-days: 3}
+  table_sortie:
+    needs: table
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: depot}
+      - uses: actions/download-artifact@v4
+        with: {path: v, merge-multiple: true, pattern: "t*"}
+      - run: |
+          cd depot && git worktree add -q --detach --no-checkout ../s && cd ../s && git checkout -q --orphan modele-sortie && git read-tree --empty && cp ../v/t_*.gpg . && ls
+          git config user.name gribouland-robot; git config user.email robot@gribouland.invalid; git add t_*.gpg && git commit -qm "Morceaux" && git push -q -f origin modele-sortie
+  images:
+    needs: table
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix: {f: [s, m], k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}
+    env:
+      GRIBI_KEY: ${{ secrets.GRIBI_KEY || vars.GRIBI_KEY || secrets.gribi_key }}
+      FILM: ${{ matrix.f }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: gpg --batch --quiet --passphrase "$GRIBI_KEY" -d prive.tar.gz.gpg | tar xz
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libgl1 libxkbcommon0 libsm6 libxext6 >/dev/null; pip install -q bpy==5.3.1 pillow numpy
+      - name: Dessiner
+        run: |
+          export GRIBI_KIT=$PWD/prive/kit; cd prive/modele2; read A B < <(python3 morceaux.py ${{ matrix.k }}); echo "images $A a $B"
+          for e in 1 2 3; do python3 film.py --anim $A $B --res 1920 --spp 8 --out $HOME/im > $HOME/log.txt 2>&1 && break; tail -5 $HOME/log.txt; done
+          test $(ls $HOME/im/f_*.png | wc -l) = $((B-A))
+          python3 sous.py $HOME/im
+          P=$HOME/${FILM}_$(printf %05d $A).mp4
+          ffmpeg -v error -y -framerate 24 -start_number $A -i $HOME/im/f_%05d.png -c:v libx264 -preset slow -crf 18 -maxrate 5000k -bufsize 10000k -pix_fmt yuv420p -g 48 $P
+          gpg --batch --yes --quiet --passphrase "$GRIBI_KEY" -c $P; mkdir -p $HOME/envoi; mv $P.gpg $HOME/envoi/
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ matrix.f }}${{ matrix.k }}", path: "~/envoi", retention-days: 3}
+  monter:
+    needs: images
+    runs-on: ubuntu-latest
+    env:
+      GRIBI_KEY: ${{ secrets.GRIBI_KEY || vars.GRIBI_KEY || secrets.gribi_key }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: depot}
+      - uses: actions/download-artifact@v4
+        with: {path: v, merge-multiple: true, pattern: "[sm]*"}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          gpg --batch --quiet --passphrase "$GRIBI_KEY" -d depot/prive.tar.gz.gpg | tar xz
+          cd v; for f in *.gpg; do gpg --batch --quiet --passphrase "$GRIBI_KEY" -o "${f%.gpg}" -d "$f"; done
+          for x in s m; do for f in ${x}_*.mp4; do echo "file '$f'"; done | sort > $x.txt; wc -l $x.txt; ffmpeg -v error -y -f concat -safe 0 -i $x.txt -i ../prive/modele2/piste_$x.flac -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart ../film_$x.mp4; gpg --batch --yes --quiet --passphrase "$GRIBI_KEY" -c ../film_$x.mp4; done; cd ..; ls -la film_*
+          cd depot && git worktree add -q --detach --no-checkout ../s && cd ../s && git checkout -q --orphan retenue-sortie && git read-tree --empty && cp ../film_*.mp4.gpg .
+          git config user.name gribouland-robot; git config user.email robot@gribouland.invalid; git add film_*.gpg && git commit -qm "Vidéos retenue" && git push -q -f origin retenue-sortie
