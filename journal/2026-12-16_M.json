@@ -6,11 +6,11 @@
  "privacy": "public",
  "raisons": [],
  "voix_musique": {
-  "mediane_db": 25.4,
-  "p10_db": 11.4,
+  "mediane_db": 25.8,
+  "p10_db": 12.3,
   "musique_extra_db": -15.0
  },
- "duree": 99.9,
+ "duree": 102.7,
  "controle": {
   "problemes": [],
   "ressemblance_voix": {
@@ -28,13 +28,13 @@
    "e12": 1,
    "e13": 0.96,
    "e14": 0.94,
-   "e15": 0.98,
+   "e15": 0.96,
    "e16": 0.96,
    "e17": 0.95,
-   "e18": 0.95,
-   "e19": 0.94,
+   "e18": 1,
+   "e19": 0.96,
    "e20": 0.96,
-   "e21": 0.98,
+   "e21": 0.96,
    "e22": 0.95,
    "e23": 1
   }
