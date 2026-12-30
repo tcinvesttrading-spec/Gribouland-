@@ -3,36 +3,40 @@
  "tranche": "P",
  "date": "2027-01-02",
  "titre": "Dessine un bonhomme de neige avec Gribi",
- "privacy": "public",
- "raisons": [],
+ "privacy": "private",
+ "raisons": [
+  "contrôle : voix à vérifier en « e16 » (62%) : L'écharpe."
+ ],
  "voix_musique": {
-  "mediane_db": 27.1,
-  "p10_db": 12.2,
+  "mediane_db": 26.6,
+  "p10_db": 12.9,
   "musique_extra_db": -15.0
  },
- "duree": 87.3,
+ "duree": 72.1,
  "controle": {
-  "problemes": [],
+  "problemes": [
+   "voix à vérifier en « e16 » (62%) : L'écharpe."
+  ],
   "ressemblance_voix": {
-   "e01": 1.0,
-   "e02": 1.0,
-   "e03": 1.0,
-   "e04": 1.0,
-   "e05": 1.0,
-   "e06": 0.83,
-   "e07": 1.0,
+   "e01": 1,
+   "e02": 1,
+   "e03": 1,
+   "e04": 1,
+   "e05": 1,
+   "e06": 1,
+   "e07": 1,
    "e08": 0.99,
-   "e09": 0.97,
-   "e10": 1.0,
-   "e11": 1.0,
-   "e12": 1.0,
-   "e13": 1.0,
-   "e14": 1.0,
-   "e15": 1.0,
-   "e16": 1.0,
-   "e17": 1.0,
-   "e18": 1.0,
-   "e19": 1.0
+   "e09": 1,
+   "e10": 1,
+   "e11": 1,
+   "e12": 0.96,
+   "e13": 1,
+   "e14": 1,
+   "e15": 1,
+   "e16": 0.62,
+   "e17": 1,
+   "e18": 0.96,
+   "e19": 1
   }
  }
 }
