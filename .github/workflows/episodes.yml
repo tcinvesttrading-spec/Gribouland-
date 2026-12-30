@@ -76,11 +76,16 @@ jobs:
           test -f prive/moteur/episode.sh
       - name: Place sur le disque
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost && df -h / | tail -1
+      - name: Voix déjà téléchargées
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: voix-estelle-1
       - name: Outils
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fluidsynth fluid-soundfont-gm fonts-montserrat libcairo2-dev pkg-config jq >/dev/null
-          pip install -q bpy==5.3.1 edge-tts mido scipy numpy pillow pycairo opencv-python-headless "audio-separator[cpu]" audioread huggingface_hub faster-whisper
-          pip install -q --prefer-binary llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fluidsynth fluid-soundfont-gm fontconfig fonts-montserrat libcairo2-dev pkg-config jq >/dev/null
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q pocket-tts==4.0.1 faster-whisper edge-tts mido scipy numpy pillow pycairo opencv-python-headless huggingface_hub
       - name: Leçons en clair (dossier lecons)
         continue-on-error: true
         run: python3 lecons/installe.py prive
@@ -98,6 +103,7 @@ jobs:
         continue-on-error: true
         run: |
           [ -f ~/ep_${{ matrix.lot.tranche }}/envois.json ] || { echo "rien de neuf à ralentir"; exit 0; }
+          [ -f ~/ep_${{ matrix.lot.tranche }}/manga.ok ] && { echo "style des livres : rythme déjà bon"; exit 0; }
           for N in $(jq -r '.[].n' ~/ep_${{ matrix.lot.tranche }}/envois.json | sort -u); do EPDIR=~/ep_${{ matrix.lot.tranche }} bash outils/ralentir.sh "$N"; done
       - name: Journal
         if: always()
