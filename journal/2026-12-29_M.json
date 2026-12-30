@@ -1,1 +1,35 @@
-{"deja_fait": true, "n": 2016, "date": "2026-12-29", "tranche": "M"}
+{
+ "n": 2016,
+ "tranche": "M",
+ "date": "2026-12-29",
+ "titre": "Le pluriel des noms en -s",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 25.2,
+  "p10_db": 10.5,
+  "musique_extra_db": -15.0
+ },
+ "duree": 74.5,
+ "controle": {
+  "problemes": [],
+  "ressemblance_voix": {
+   "e01": 1,
+   "e02": 1,
+   "e03": 1,
+   "e04": 1,
+   "e05": 1,
+   "e06": 1,
+   "e07": 0.97,
+   "e08": 1,
+   "e09": 1,
+   "e10": 0.96,
+   "e11": 1,
+   "e12": 0.95,
+   "e13": 1,
+   "e14": 1,
+   "e15": 0.96,
+   "e16": 1
+  }
+ }
+}
