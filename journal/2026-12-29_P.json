@@ -1,1 +1,49 @@
-{"deja_fait": true, "n": 1016, "date": "2026-12-29", "tranche": "P"}
+{
+ "n": 1016,
+ "tranche": "P",
+ "date": "2026-12-29",
+ "titre": "Les jours de la semaine",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 26.6,
+  "p10_db": 13.6,
+  "musique_extra_db": -15.0
+ },
+ "duree": 84.8,
+ "controle": {
+  "problemes": [],
+  "ressemblance_voix": {
+   "e01": 0.96,
+   "e02": 1,
+   "e03": 1,
+   "e04": 0.96,
+   "e05": 1,
+   "e06": 1,
+   "e07": 1,
+   "e08": 1,
+   "e09": 1,
+   "e10": 0.96,
+   "e11": 1,
+   "e12": 1,
+   "e13": 1,
+   "e14": 1,
+   "e15": 1,
+   "e16": 1,
+   "e17": 1,
+   "e18": 1,
+   "e19": 1,
+   "e20": 1,
+   "e21": 1,
+   "e22": 1,
+   "e23": 1,
+   "e24": 1,
+   "e25": 0.96,
+   "e26": 1,
+   "e27": 1,
+   "e28": 1,
+   "e29": 1,
+   "e30": 1
+  }
+ }
+}
