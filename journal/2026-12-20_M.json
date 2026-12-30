@@ -1,38 +1,4 @@
 {
- "n": 2007,
- "tranche": "M",
- "date": "2026-12-20",
- "titre": "Le grand quiz de la semaine : Noël au pôle Nord",
- "privacy": "public",
- "raisons": [],
- "voix_musique": {
-  "mediane_db": 26.4,
-  "p10_db": 12.5,
-  "musique_extra_db": -15.0
- },
- "duree": 138.5,
- "controle": {
-  "problemes": [],
-  "ressemblance_voix": {
-   "e01": 1.0,
-   "e02": 1.0,
-   "e03": 0.96,
-   "e04": 0.99,
-   "e05": 1.0,
-   "e06": 0.96,
-   "e07": 1.0,
-   "e08": 1.0,
-   "e09": 1.0,
-   "e10": 0.96,
-   "e11": 1.0,
-   "e12": 0.83,
-   "e13": 1.0,
-   "e14": 1.0,
-   "e15": 0.91,
-   "e16": 0.99,
-   "e17": 0.92,
-   "e18": 1.0,
-   "e19": 1.0
-  }
- }
+  "echec": true,
+  "fin_du_journal": "== M 2026-12-20 : écriture du script\nLECON RELUE 2007 Le grand quiz de la semaine : Noël au pôle Nord 19 phrases\n== 2007 : voix (Estelle)\ne01 2.32 s juste 1.00  | Coucou les amis ! / C'est l'heure du grand quiz ! |  Coucou les amis. [1 prises, 2 s] /  C'est l'heure du grand quiz. [3 prises, 6 s]\ne02 3.44 s juste 0.96  | Il y a cinq questions. / Prends ton temps pour réfléchir. / C'est parti ! |  Il y a cinq questions. [3 prises, 11 s] /  Prends ton temps pour réfléchir. [2 prises, 6 s] /  C'est parti ! [3 prises, 6 s]\ne03 4.93 s juste 0.96  | Question une. Gribi, un beau cadeau. / Est-ce que c'est a sans accent, ou à avec un accent ? |  Question une. Gribi, un beau cadeau. [1 prises, 4 s] /  Est-ce que c'est à sans accent ou avec un accent ? [3 prises, 8 s]\ne04 3.90 s juste 0.96  | L'astuce : je remplace par avait. / Gribi avait un beau cadeau. / Ça marche ! |  L'astuce, je remplace par A V. [3 prises, 7 s] /  Gribi avait un beau cadeau. [3 prises, 9 s] /  Ça marche ? [1 prises, 2 s]\ne05 3.50 s juste 1.00  | Donc c'est le verbe avoir. / J'écris a, sans accent. Bravo ! |  Donc c'est le verbe à voir. [3 prises, 7 s] /  J'écris A sans accent, bravo ! [1 prises, 3 s]\ne06 3.25 s juste 0.96  | Question deux. Le sapin, très grand. / Et, ou est ? |  Question 2. Le sapin très grand. [1 prises, 3 s] /  Et, ou est ? [2 prises, 5 s]\ne07 3.87 s juste 1.00  | L'astuce : je remplace par était. / Le sapin était très grand. / Ça marche ! |  L'astuce, je remplace par été. [3 prises, 7 s] /  Le sapin était très grand. [3 prises, 6 s] /  Ça marche ? [1 prises, 2 s]\ne08 3.65 s juste 0.97  | Donc c'est le verbe être. / J'écris est : E, S, T. Bravo ! |  Donc c'est le verbe être. [3 prises, 6 s] /  J'écris E-E-S-T, bravo ! [1 prises, 3 s]\ne09 3.04 s juste 0.96  | Question trois. Les lutins, fatigués. / Son, ou sont ? |  Question 3. Les lutins fatigués. [1 prises, 2 s] /  Son, ou sont ? [1 prises, 4 s]\ne10 3.84 s juste 1.00  | L'astuce : je remplace par étaient. / Les lutins étaient fatigués. / Ça marche ! |  L'astuce, je remplace par été. [3 prises, 7 s] /  Les lutins étaient fatigués. [1 prises, 2 s] /  Ça marche ? [1 prises, 2 s]\ne11 3.73 s juste 1.00  | Donc c'est le verbe être. / J'écris sont, avec un T à la fin. Bravo ! |  Donc c'est le verbe être. [3 prises, 6 s] /  J'écris son avec un T à la fin, bravo. [3 prises, 8 s]\nTraceback (most recent call last):\n  File \"/home/runner/work/Gribouland-/Gribouland-/prive/manga/voix_manga.py\", line 67, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/Gribouland-/Gribouland-/prive/manga/voix_manga.py\", line 60, in main\n    x, r, dit = une(p); r_ = min(r_, r); dits.append(dit)\n                ~~~^^^\n  File \"/home/runner/work/Gribouland-/Gribouland-/prive/manga/voix_manga.py\", line 54, in une\n    if best is None or note > best[0] + 1e-6: best = (note, r, a, dit)\n                                                                  ^^^\nUnboundLocalError: cannot access local variable 'dit' where it is not associated with a value"
 }
