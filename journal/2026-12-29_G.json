@@ -1,1 +1,47 @@
-{"deja_fait": true, "n": 3016, "date": "2026-12-29", "tranche": "G"}
+{
+ "n": 3016,
+ "tranche": "G",
+ "date": "2026-12-29",
+ "titre": "Le présent des verbes être, avoir, aller, faire",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 25.8,
+  "p10_db": 13.5,
+  "musique_extra_db": -15.0
+ },
+ "duree": 87.8,
+ "controle": {
+  "problemes": [],
+  "ressemblance_voix": {
+   "e01": 0.97,
+   "e02": 1,
+   "e03": 0.96,
+   "e04": 1,
+   "e05": 1,
+   "e06": 0.96,
+   "e07": 1,
+   "e08": 0.96,
+   "e09": 0.96,
+   "e10": 1,
+   "e11": 1,
+   "e12": 1,
+   "e13": 0.96,
+   "e14": 0.96,
+   "e15": 1,
+   "e16": 1,
+   "e17": 0.96,
+   "e18": 0.92,
+   "e19": 1,
+   "e20": 1,
+   "e21": 1,
+   "e22": 0.95,
+   "e23": 1,
+   "e24": 1,
+   "e25": 1,
+   "e26": 1,
+   "e27": 1,
+   "e28": 1
+  }
+ }
+}
