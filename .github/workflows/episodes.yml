@@ -80,12 +80,17 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: voix-estelle-1
+          key: voix-gribi-1
       - name: Outils
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fluidsynth fluid-soundfont-gm fontconfig fonts-montserrat libcairo2-dev pkg-config jq >/dev/null
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -q pocket-tts==4.0.1 faster-whisper edge-tts mido scipy numpy pillow pycairo opencv-python-headless huggingface_hub
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox fluidsynth fluid-soundfont-gm fonts-montserrat libcairo2-dev pkg-config jq >/dev/null
+          pip install -q bpy==5.3.1 edge-tts mido scipy numpy pillow pycairo opencv-python-headless "audio-separator[cpu]" audioread huggingface_hub faster-whisper
+          pip install -q --prefer-binary llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+          # la voix de Gribi a son propre coin : ses outils ne se mélangent pas avec ceux de la 3D
+          python3 -m venv ~/voixenv
+          ~/voixenv/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          ~/voixenv/bin/pip install -q transformers==4.57.3 accelerate==1.12.0 librosa soundfile sox onnxruntime einops scipy faster-whisper
+          ~/voixenv/bin/pip install -q --no-deps qwen-tts==0.1.1
       - name: Leçons en clair (dossier lecons)
         continue-on-error: true
         run: python3 lecons/installe.py prive
@@ -103,7 +108,7 @@ jobs:
         continue-on-error: true
         run: |
           [ -f ~/ep_${{ matrix.lot.tranche }}/envois.json ] || { echo "rien de neuf à ralentir"; exit 0; }
-          [ -f ~/ep_${{ matrix.lot.tranche }}/manga.ok ] && { echo "style des livres : rythme déjà bon"; exit 0; }
+          [ -f ~/ep_${{ matrix.lot.tranche }}/rythme.ok ] && { echo "rythme et tableau déjà posés"; exit 0; }
           for N in $(jq -r '.[].n' ~/ep_${{ matrix.lot.tranche }}/envois.json | sort -u); do EPDIR=~/ep_${{ matrix.lot.tranche }} bash outils/ralentir.sh "$N"; done
       - name: Journal
         if: always()
