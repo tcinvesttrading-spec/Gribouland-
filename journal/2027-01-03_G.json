@@ -3,22 +3,26 @@
  "tranche": "G",
  "date": "2027-01-03",
  "titre": "Le grand quiz de la semaine : L'hiver et le Nouvel An",
- "privacy": "public",
- "raisons": [],
+ "privacy": "private",
+ "raisons": [
+  "contrôle : voix à vérifier en « e03 » (67%) : Question une. Mets le verbe jouer au futur. Demain, tu… dehors."
+ ],
  "voix_musique": {
   "mediane_db": 25.2,
-  "p10_db": 10.9,
+  "p10_db": 9.8,
   "musique_extra_db": -15.0
  },
- "duree": 88.4,
+ "duree": 91.3,
  "controle": {
-  "problemes": [],
+  "problemes": [
+   "voix à vérifier en « e03 » (67%) : Question une. Mets le verbe jouer au futur. Demain, tu… dehors."
+  ],
   "ressemblance_voix": {
    "e01": 1,
    "e02": 0.96,
-   "e03": 1,
+   "e03": 0.67,
    "e04": 1,
-   "e05": 0.93,
+   "e05": 0.95,
    "e06": 0.97,
    "e07": 1,
    "e08": 1,
