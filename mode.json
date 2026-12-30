@@ -1,6 +1,6 @@
 {
  "prive": false,
- "envoi": true,
+ "envoi": false,
  "envoi_a_partir_du": "2026-12-30T04:00",
- "note": "prive : true pour tout mettre en privé ; envoi : true pour laisser partir la file vers YouTube, à partir de la date indiquée (heure UTC). Depuis le 30/12 : vidéos dans le style des livres, voix Estelle."
+ "note": "prive : true pour tout mettre en privé ; envoi : true pour laisser partir la file vers YouTube, à partir de la date indiquée (heure UTC). Pause du 30/12 au matin : voix de Gribi à revoir (Tony)."
 }
