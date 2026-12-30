@@ -1,0 +1,21 @@
+name: Ranger les voix
+on:
+  push:
+    branches: [recup]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  ranger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: depot}
+      - uses: actions/download-artifact@v4
+        with: {run-id: 52721002150, github-token: "${{ github.token }}", path: v, merge-multiple: true}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq flac >/dev/null
+          cd depot && git worktree add -q --detach --no-checkout ../s && cd ../s && git checkout -q --orphan voix-sortie && git read-tree --empty
+          mkdir v; for f in ../v/*.wav; do flac -s -o "v/$(basename "$f" .wav).flac" "$f"; done; cp ../v/*.json v/; ls v | wc -l
+          git config user.name gribouland-robot; git config user.email robot@gribouland.invalid
+          git add v && git commit -qm "Voix d'essai" && git push -q -f origin voix-sortie
