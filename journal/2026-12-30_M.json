@@ -3,42 +3,38 @@
  "tranche": "M",
  "date": "2026-12-30",
  "titre": "Le pluriel en -x",
- "privacy": "private",
- "raisons": [
-  "contrôle : voix à vérifier en « e10 » (67%) : Genou."
- ],
+ "privacy": "public",
+ "raisons": [],
  "voix_musique": {
-  "mediane_db": 24.5,
-  "p10_db": 8.9,
+  "mediane_db": 24.8,
+  "p10_db": 11.0,
   "musique_extra_db": -15.0
  },
  "duree": 83.0,
  "controle": {
-  "problemes": [
-   "voix à vérifier en « e10 » (67%) : Genou."
-  ],
+  "problemes": [],
   "ressemblance_voix": {
    "e01": 1,
-   "e02": 0.97,
+   "e02": 1,
    "e03": 1,
    "e04": 1,
-   "e05": 0.95,
+   "e05": 1,
    "e06": 0.95,
    "e07": 0.96,
-   "e08": 1,
+   "e08": 0.96,
    "e09": 1,
-   "e10": 0.67,
+   "e10": 0.96,
    "e11": 0.96,
    "e12": 1,
-   "e13": 0.96,
+   "e13": 1,
    "e14": 0.99,
    "e15": 1,
    "e16": 0.96,
    "e17": 0.95,
-   "e18": 1,
+   "e18": 0.96,
    "e19": 0.91,
    "e20": 0.96,
-   "e21": 0.96,
+   "e21": 0.97,
    "e22": 1
   }
  }
