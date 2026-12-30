@@ -3,20 +3,16 @@
  "tranche": "P",
  "date": "2026-12-17",
  "titre": "Les animaux de la forêt en hiver",
- "privacy": "private",
- "raisons": [
-  "contrôle : voix à vérifier en « e22 » (57%) : L'écureuil !"
- ],
+ "privacy": "public",
+ "raisons": [],
  "voix_musique": {
-  "mediane_db": 26.6,
+  "mediane_db": 27.0,
   "p10_db": 12.3,
   "musique_extra_db": -15.0
  },
  "duree": 83.8,
  "controle": {
-  "problemes": [
-   "voix à vérifier en « e22 » (57%) : L'écureuil !"
-  ],
+  "problemes": [],
   "ressemblance_voix": {
    "e01": 0.96,
    "e02": 1,
@@ -39,12 +35,12 @@
    "e19": 0.96,
    "e20": 0.96,
    "e21": 0.96,
-   "e22": 0.57,
+   "e22": 0.96,
    "e23": 1,
    "e24": 0.98,
    "e25": 1,
    "e26": 0.96,
-   "e27": 0.96,
+   "e27": 1,
    "e28": 1
   }
  }
