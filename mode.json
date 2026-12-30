@@ -1,6 +1,6 @@
 {
  "prive": false,
- "envoi": true,
+ "envoi": false,
  "envoi_a_partir_du": "2026-12-30T04:00",
- "note": "prive : true pour tout mettre en privé ; envoi : true pour laisser partir la file vers YouTube, à partir de la date indiquée (heure UTC). Pause du 30/12 au matin : voix de Gribi à revoir (Tony)."
+ "note": "prive : true pour tout mettre en privé ; envoi : true pour laisser partir la file vers YouTube, à partir de la date indiquée (heure UTC). PAUSE le 31/12/2026 à 0 h 04, demandée par Tony : les vidéos déjà prêtes sont gardées, mais refaites dans le style des nouvelles (histoire 3D, Maître Hibou, Croque-Tout, voix du 28/12) avant de partir. Ne pas rouvrir pour les anciennes versions."
 }

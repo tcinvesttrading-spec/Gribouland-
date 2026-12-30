@@ -1,7 +1,8 @@
 name: Episodes Gribouland
 on:
-  schedule:
-    - cron: "10 0 * * *"        # chaque nuit vers 1 h 10 (heure de Paris)
+  # Arrêté le 31/12/2026 (Tony) : l'ancien programme à 3 vidéos par jour est remplacé par prive/programmes/planning_2027.json.
+  # schedule:
+  #   - cron: "10 0 * * *"        # chaque nuit vers 1 h 10 (heure de Paris)
   workflow_dispatch:
     inputs:
       date:
