@@ -1,1 +1,44 @@
-{"deja_fait": true, "n": 3015, "date": "2026-12-28", "tranche": "G"}
+{
+ "n": 3015,
+ "tranche": "G",
+ "date": "2026-12-28",
+ "titre": "Le futur simple",
+ "privacy": "public",
+ "raisons": [],
+ "voix_musique": {
+  "mediane_db": 25.8,
+  "p10_db": 11.2,
+  "musique_extra_db": -15.0
+ },
+ "duree": 89.0,
+ "controle": {
+  "problemes": [],
+  "ressemblance_voix": {
+   "e01": 1,
+   "e02": 1,
+   "e03": 1,
+   "e04": 1,
+   "e05": 0.96,
+   "e06": 1,
+   "e07": 1,
+   "e08": 1,
+   "e09": 0.94,
+   "e10": 0.96,
+   "e11": 1,
+   "e12": 0.92,
+   "e13": 0.96,
+   "e14": 0.96,
+   "e15": 0.96,
+   "e16": 1,
+   "e17": 1,
+   "e18": 1,
+   "e19": 0.96,
+   "e20": 1,
+   "e21": 1,
+   "e22": 1,
+   "e23": 0.96,
+   "e24": 1,
+   "e25": 1
+  }
+ }
+}
