@@ -3,22 +3,16 @@
  "tranche": "M",
  "date": "2026-12-20",
  "titre": "Le grand quiz de la semaine : Noël au pôle Nord",
- "privacy": "private",
- "raisons": [
-  "contrôle : voix à vérifier en « e12 » (17%) : Question quatre. Les enfants… faim. Est-ce que c'est on, ou ont ?",
-  "contrôle : voix à vérifier en « e15 » (17%) : Dernière question. Ce soir… décore le sapin. Est-ce que c'est on, ou ont ?"
- ],
+ "privacy": "public",
+ "raisons": [],
  "voix_musique": {
-  "mediane_db": 26.3,
-  "p10_db": 10.2,
+  "mediane_db": 25.0,
+  "p10_db": 10.4,
   "musique_extra_db": -15.0
  },
- "duree": 111.9,
+ "duree": 117.2,
  "controle": {
-  "problemes": [
-   "voix à vérifier en « e12 » (17%) : Question quatre. Les enfants… faim. Est-ce que c'est on, ou ont ?",
-   "voix à vérifier en « e15 » (17%) : Dernière question. Ce soir… décore le sapin. Est-ce que c'est on, ou ont ?"
-  ],
+  "problemes": [],
   "ressemblance_voix": {
    "e01": 1,
    "e02": 0.96,
@@ -28,17 +22,17 @@
    "e06": 0.96,
    "e07": 1,
    "e08": 0.97,
-   "e09": 0.96,
+   "e09": 1,
    "e10": 1,
    "e11": 1,
-   "e12": 0.17,
+   "e12": 0.96,
    "e13": 1,
    "e14": 1,
-   "e15": 0.17,
+   "e15": 0.96,
    "e16": 0.96,
    "e17": 0.95,
    "e18": 1,
-   "e19": 0.94
+   "e19": 1
   }
  }
 }
