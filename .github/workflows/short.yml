@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,7 +22,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libgl1 libxkbcommon0 libsm6 libxext6 >/dev/null; pip install -q bpy==5.3.1 pillow numpy
       - name: Dessiner
         run: |
-          export GRIBI_KIT=$PWD/prive/kit; cd prive/shorts/biscuit; K=${{ matrix.k }}; A=$((612*K/18)); B=$((612*(K+1)/18)); echo "images $A a $B"
+          export GRIBI_KIT=$PWD/prive/kit; cd prive/shorts/biscuit; K=${{ matrix.k }}; A=$((612*K/20)); B=$((612*(K+1)/20)); echo "images $A a $B"
           for e in 1 2 3; do python3 film.py --anim $A $B --res 1080 --spp 12 --out $HOME/im > $HOME/log.txt 2>&1 && break; tail -5 $HOME/log.txt; done
           test $(ls $HOME/im/f_*.png | wc -l) = $((B-A))
           P=$HOME/p_$(printf %05d $A).mp4
@@ -40,7 +40,7 @@ jobs:
         with: {path: v, merge-multiple: true}
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          cd v; for f in *.gpg; do gpg --batch --quiet --passphrase "$GRIBI_KEY" -o "${f%.gpg}" -d "$f"; done; test $(ls p_*.mp4 | wc -l) = 18
+          cd v; for f in *.gpg; do gpg --batch --quiet --passphrase "$GRIBI_KEY" -o "${f%.gpg}" -d "$f"; done; test $(ls p_*.mp4 | wc -l) = 20
           gpg --batch --quiet --passphrase "$GRIBI_KEY" -o piste.flac -d ../depot/piste.flac.gpg
           for f in p_*.mp4; do echo "file '$f'"; done | sort > l.txt; ffmpeg -v error -y -f concat -safe 0 -i l.txt -i piste.flac -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart ../short.mp4; cd ..; gpg --batch --yes --quiet --passphrase "$GRIBI_KEY" -c short.mp4
           mkdir s && cd s && git init -q . && git checkout -q -b sortie-short-biscuit && cp ../short.mp4.gpg . && git config user.name gribouland-robot && git config user.email robot@gribouland.invalid && git add . && git commit -qm "Short fini" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" sortie-short-biscuit
