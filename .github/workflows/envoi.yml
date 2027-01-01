@@ -1,0 +1,34 @@
+name: Envoi YouTube
+on:
+  schedule:                          # l'horloge de GitHub saute souvent des réveils : un seul par jour suffit, Zapier attend l'heure de chaque vidéo
+    - cron: "17 4-16 * * *"
+  workflow_run:                      # et à la fin de la fabrication de la nuit, qui passe tous les jours
+    workflows: ["Episodes Gribouland"]
+    types: [completed]
+  workflow_dispatch:
+  push:
+    branches:
+      - envoyer
+permissions:
+  contents: write
+concurrency:
+  group: envoi
+  cancel-in-progress: false
+jobs:
+  envoi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Envoi suivant
+        env:
+          GRIBI_KEY: ${{ secrets.GRIBI_KEY || vars.GRIBI_KEY || secrets.gribi_key }}
+        run: |
+          gpg --batch --quiet --passphrase "$GRIBI_KEY" -d prive.tar.gz.gpg | tar xz
+          git fetch -q origin journal && git worktree add -q -B journal /tmp/j origin/journal
+          python3 outils/livres.py /tmp/j || true          # le bon livre sous chaque vidéo
+          python3 prive/moteur/envoi.py /tmp/j | tee envoi.log
+          echo "::notice title=Envoi::$(tail -1 envoi.log)"
+          cd /tmp/j && git config user.name gribouland-robot && git config user.email robot@gribouland.invalid
+          git add -A && (git diff --cached --quiet || (git commit -qm "envoi" && for i in 1 2 3 4; do git push -q origin journal && break; sleep 5; git pull -q --rebase origin journal; done))

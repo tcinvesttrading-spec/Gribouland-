@@ -1,0 +1,27 @@
+{
+ "note": "Le livre indiqué sous chaque vidéo, choisi d'après son titre. Lien vide = livre pas encore en ligne sur Amazon : on met le livre par défaut.",
+ "livres": [
+  {
+   "theme": "multiplications",
+   "titre_contient": "multipli|\\btables? de \\d|\\btables\\b",
+   "nom": "Le cahier manga de Gribi, Multiplications ! Les tables de 1 à 10",
+   "url": ""
+  },
+  {
+   "theme": "soustractions",
+   "titre_contient": "soustra",
+   "nom": "Le cahier manga de Gribi, Soustractions ! Les tables de 1 à 10",
+   "url": "https://www.amazon.fr/dp/B0HYFY251N"
+  },
+  {
+   "theme": "additions",
+   "titre_contient": "\\baddition|\\bdoubles?\\b|compléments? à",
+   "nom": "Le cahier manga de Gribi, Additions ! Les tables de 1 à 10",
+   "url": "https://www.amazon.fr/dp/B0HYGLP279"
+  }
+ ],
+ "defaut": {
+  "nom": "Le livre de Gribi, Coloriages magiques Dinosaures (additions, 6-8 ans)",
+  "url": "https://www.amazon.fr/dp/B0HVM1RXGV"
+ }
+}

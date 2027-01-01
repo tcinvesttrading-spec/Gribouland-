@@ -1,0 +1,62 @@
+name: Leçons 3D
+on:
+  push:
+    branches: [lecon]
+permissions:
+  contents: write
+env:
+  GRIBI_KEY: ${{ secrets.GRIBI_KEY || vars.GRIBI_KEY || secrets.gribi_key }}
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    outputs: {f: "${{ steps.a.outputs.f }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: a
+        run: echo "f=$(python3 -c "import json;print(json.dumps(open('lecons.txt').read().split()))")" >> $GITHUB_OUTPUT
+  images:
+    needs: liste
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        f: ${{ fromJSON(needs.liste.outputs.f) }}
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    env:
+      FILM: ${{ matrix.f }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: gpg --batch --quiet --passphrase "$GRIBI_KEY" -d prive.tar.gz.gpg | tar xz
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libgl1 libxkbcommon0 libsm6 libxext6 >/dev/null; pip install -q bpy==5.3.1 pillow numpy
+      - name: Dessiner
+        run: |
+          export GRIBI_KIT=$PWD/prive/kit; cd prive/modele3; read A B < <(python3 morceaux.py ${{ matrix.k }}); echo "images $A a $B"
+          for e in 1 2 3; do python3 moteur3.py --anim $A $B --res 1920 --spp 8 --out $HOME/im > $HOME/log.txt 2>&1 && break; tail -5 $HOME/log.txt; done
+          test $(ls $HOME/im/f_*.png | wc -l) = $((B-A))
+          python3 sous.py $HOME/im
+          P=$HOME/${FILM}_$(printf %05d $A).mp4
+          ffmpeg -v error -y -framerate 24 -start_number $A -i $HOME/im/f_%05d.png -c:v libx264 -preset slow -crf 18 -maxrate 5000k -bufsize 10000k -pix_fmt yuv420p -g 48 $P
+          gpg --batch --yes --quiet --passphrase "$GRIBI_KEY" -c $P; mkdir -p $HOME/envoi; mv $P.gpg $HOME/envoi/
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ matrix.f }}-${{ matrix.k }}", path: "~/envoi", retention-days: 3}
+  monter:
+    needs: [liste, images]
+    if: always() && needs.liste.result == 'success'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: {f: "${{ fromJSON(needs.liste.outputs.f) }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: depot}
+      - uses: actions/download-artifact@v4
+        with: {path: v, merge-multiple: true, pattern: "${{ matrix.f }}-*"}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; F=${{ matrix.f }}
+          gpg --batch --quiet --passphrase "$GRIBI_KEY" -d depot/prive.tar.gz.gpg | tar xz
+          cd v; for f in *.gpg; do gpg --batch --quiet --passphrase "$GRIBI_KEY" -o "${f%.gpg}" -d "$f"; done; test $(ls ${F}_*.mp4 | wc -l) = 20
+          for f in ${F}_*.mp4; do echo "file '$f'"; done | sort > l.txt; ffmpeg -v error -y -f concat -safe 0 -i l.txt -i ../prive/modele3/piste_$F.flac -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart ../$F.mp4; cd ..; gpg --batch --yes --quiet --passphrase "$GRIBI_KEY" -c $F.mp4
+          cd depot && git worktree add -q --detach --no-checkout ../s && cd ../s && git checkout -q --orphan sortie-$F && git read-tree --empty && cp ../$F.mp4.gpg . && git config user.name gribouland-robot && git config user.email robot@gribouland.invalid && git add $F.mp4.gpg && git commit -qm "Lecon $F" && git push -q -f origin sortie-$F
