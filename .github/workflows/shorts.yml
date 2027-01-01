@@ -1,0 +1,63 @@
+name: Shorts a part
+on:
+  push:
+    branches: [shorts-images]
+permissions:
+  contents: write
+env:
+  GRIBI_KEY: ${{ secrets.GRIBI_KEY || vars.GRIBI_KEY || secrets.gribi_key }}
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    outputs: {m: "${{ steps.a.outputs.m }}", f: "${{ steps.a.outputs.f }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: a
+        run: |
+          python3 - >> $GITHUB_OUTPUT <<'P'
+          import json
+          L = [x.split() for x in open('films.txt') if x.strip()]; m = []
+          for f, n in L:
+              n = int(n); k = max(1, round(n / 34)); m += [dict(f=f, a=n * i // k, b=n * (i + 1) // k) for i in range(k)]
+          print('m=' + json.dumps(m)); print('f=' + json.dumps([dict(f=f, k=max(1, round(int(n) / 34))) for f, n in L]))
+          P
+  images:
+    needs: liste
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix:
+        x: ${{ fromJSON(needs.liste.outputs.m) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: gpg --batch --quiet --passphrase "$GRIBI_KEY" -d shorts.tar.gz.gpg | tar xz
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libgl1 libxkbcommon0 libsm6 libxext6 >/dev/null; pip install -q bpy==5.3.1 pillow numpy
+      - name: Dessiner
+        run: |
+          export GRIBI_KIT=$PWD/prive/kit FILM=${{ matrix.x.f }}; cd prive/shorts/commun; A=${{ matrix.x.a }}; B=${{ matrix.x.b }}; echo "images $A a $B"
+          for e in 1 2 3; do python3 base.py --anim $A $B --res 1080 --spp 8 --out $HOME/im > $HOME/log.txt 2>&1 && break; tail -5 $HOME/log.txt; done
+          test $(ls $HOME/im/f_*.png | wc -l) = $((B-A))
+          P=$HOME/${FILM}_$(printf %05d $A).mp4
+          ffmpeg -v error -y -framerate 30 -start_number $A -i $HOME/im/f_%05d.png -vf "scale=out_color_matrix=bt709" -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -g 30 $P
+          gpg --batch --yes --quiet --passphrase "$GRIBI_KEY" -c $P; mkdir -p $HOME/envoi; mv $P.gpg $HOME/envoi/
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ matrix.x.f }}-${{ matrix.x.a }}", path: "~/envoi", retention-days: 3}
+  monter:
+    needs: [liste, images]
+    if: always() && needs.liste.result == 'success'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: {x: "${{ fromJSON(needs.liste.outputs.f) }}"}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: v, merge-multiple: true, pattern: "${{ matrix.x.f }}-*"}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; F=${{ matrix.x.f }}
+          cd v; for f in *.gpg; do gpg --batch --quiet --passphrase "$GRIBI_KEY" -o "${f%.gpg}" -d "$f"; done; test $(ls ${F}_*.mp4 | wc -l) = ${{ matrix.x.k }}
+          for f in ${F}_*.mp4; do echo "file '$f'"; done | sort > l.txt; ffmpeg -v error -y -f concat -safe 0 -i l.txt -c copy ../$F.mp4; cd ..; gpg --batch --yes --quiet --passphrase "$GRIBI_KEY" -c $F.mp4
+          mkdir s && cd s && git init -q . && git checkout -q -b sortie-$F && cp ../$F.mp4.gpg . && git config user.name gribouland-robot && git config user.email robot@gribouland.invalid && git add . && git commit -qm "Short $F" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" sortie-$F
