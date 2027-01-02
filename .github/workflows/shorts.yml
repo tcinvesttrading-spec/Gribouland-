@@ -17,9 +17,10 @@ jobs:
           python3 - >> $GITHUB_OUTPUT <<'P'
           import json
           L = [x.split() for x in open('films.txt') if x.strip()]; m = []
-          for f, n in L:
-              n = int(n); k = max(1, round(n / 34)); m += [dict(f=f, a=n * i // k, b=n * (i + 1) // k) for i in range(k)]
-          print('m=' + json.dumps(m)); print('f=' + json.dumps([dict(f=f, k=max(1, round(int(n) / 34))) for f, n in L]))
+          F = []
+          for nom, f, a, b in L:
+              a, b = int(a), int(b); n = b - a; k = max(1, round(n / 34)); m += [dict(nom=nom, f=f, a=a + n * i // k, b=a + n * (i + 1) // k) for i in range(k)]; F.append(dict(f=nom, k=k))
+          print('m=' + json.dumps(m)); print('f=' + json.dumps(F))
           P
   images:
     needs: liste
@@ -41,11 +42,11 @@ jobs:
           export GRIBI_KIT=$PWD/prive/kit FILM=${{ matrix.x.f }}; cd prive/shorts/commun; A=${{ matrix.x.a }}; B=${{ matrix.x.b }}; echo "images $A a $B"
           for e in 1 2 3; do python3 base.py --anim $A $B --res 1080 --spp 8 --out $HOME/im > $HOME/log.txt 2>&1 && break; tail -5 $HOME/log.txt; done
           test $(ls $HOME/im/f_*.png | wc -l) = $((B-A))
-          P=$HOME/${FILM}_$(printf %05d $A).mp4
+          P=$HOME/${{ matrix.x.nom }}_$(printf %05d $A).mp4
           ffmpeg -v error -y -framerate 30 -start_number $A -i $HOME/im/f_%05d.png -vf "scale=out_color_matrix=bt709" -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -g 30 $P
           gpg --batch --yes --quiet --passphrase "$GRIBI_KEY" -c $P; mkdir -p $HOME/envoi; mv $P.gpg $HOME/envoi/
       - uses: actions/upload-artifact@v4
-        with: {name: "${{ matrix.x.f }}-${{ matrix.x.a }}", path: "~/envoi", retention-days: 3}
+        with: {name: "${{ matrix.x.nom }}-${{ matrix.x.a }}", path: "~/envoi", retention-days: 3}
   monter:
     needs: [liste, images]
     if: always() && needs.liste.result == 'success'
